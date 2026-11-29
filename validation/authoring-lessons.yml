@@ -86,3 +86,10 @@ lessons:
       hosts on shared platforms (*.workers.dev), may be compromised legitimate
       sites rather than attacker infrastructure. Flag them to the reviewer
       separately instead of batching them with algorithmically generated names.
+  - class: weak_sourcing
+    guidance: >
+      The no-family-attribution rule above applies to feed ingesters'
+      candidate_ioc_entries too, not only to the Rule Author: never propose a
+      ThreatFox or MalwareBazaar entry whose family is 'Unknown *' or missing
+      as an IOC-only candidate (2026-11-29: 39 such domains reached approval
+      and were removed; owner: "attribution is important").
