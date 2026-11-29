@@ -1,38 +1,38 @@
 {
   "version": 2,
-  "last_full_sweep": "2026-11-02",
+  "last_full_sweep": "2026-11-29",
   "feeds": {
     "threatfox": {
-      "last_seen_timestamp": "2026-11-02T16:04:10Z",
+      "last_seen_timestamp": "2026-11-28T20:12:52Z",
       "ioc_data_last_write": "2026-11-02T22:30:00Z"
     },
     "malwarebazaar": {
-      "last_seen_timestamp": "2026-11-02T08:47:57Z",
-      "ioc_data_last_write": "2026-11-02T22:30:00Z"
+      "last_seen_timestamp": "2026-11-28T11:51:18Z",
+      "ioc_data_last_write": "2026-11-29T12:11:21Z"
     },
     "asb": {
-      "last_seen_timestamp": "2026-11-02T00:00:00Z",
-      "last_bulletin": "2026-10-01"
+      "last_seen_timestamp": "2026-11-29T00:00:00Z",
+      "last_bulletin": "2026-11-01"
     },
     "nvd": {
-      "last_seen_timestamp": "2026-11-02T18:10:40Z",
-      "last_modified": "2026-11-02T18:10:39.000Z"
+      "last_seen_timestamp": "2026-11-29T11:36:02Z",
+      "last_modified": "2026-11-29T11:36:00.000Z"
     },
     "stalkerware_indicators": {
-      "last_seen_timestamp": "2026-11-02T00:00:00Z",
+      "last_seen_timestamp": "2026-11-29T00:00:00Z",
       "last_commit_sha": "426156175adc84af7fbdd41486c046f9ecb40436",
       "ioc_data_last_write": "2026-11-02T22:30:00Z"
     },
     "attack_mobile": {
-      "last_seen_timestamp": "2026-11-02T21:10:00Z",
-      "last_version": "v20.0"
+      "last_seen_timestamp": "2026-11-29T00:00:00Z",
+      "last_version": "v20.1"
     },
     "amnesty": {
-      "last_seen_timestamp": "2026-11-02T00:00:00Z",
+      "last_seen_timestamp": "2026-11-29T00:00:00Z",
       "ioc_data_last_write": "2026-08-21T18:50:00Z"
     },
     "prodaft": {
-      "last_seen_timestamp": "2026-11-02T00:00:00Z",
+      "last_seen_timestamp": "2026-11-29T00:00:00Z",
       "last_commit_sha": "6ecbec2f66cf18ea869e596ef451a072539ae588",
       "ioc_data_last_write": "2026-07-03T12:00:00Z"
     },
