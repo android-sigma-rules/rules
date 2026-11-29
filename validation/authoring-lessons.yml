@@ -79,3 +79,10 @@ lessons:
       label is implausible for the sample type (e.g. a MalwareBazaar APK
       labelled Mirai): the alert names the family to the user, and an
       unattributed or mislabelled family can't be explained or remediated.
+  - class: fp_risk
+    guidance: >
+      Feed domains whose names are ordinary dictionary or brand-like words
+      (e.g. mobiletoolapp.com, coreprotector.org, api.<word>platform.com), or
+      hosts on shared platforms (*.workers.dev), may be compromised legitimate
+      sites rather than attacker infrastructure. Flag them to the reviewer
+      separately instead of batching them with algorithmically generated names.
