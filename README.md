@@ -123,6 +123,14 @@ Rules:
 - If signed content turns out bad, publish a fresh signed release immediately (a re-sign
   with no content change is enough).
 
+On the device, a refused release fails closed and is recorded per feed. The app emits two
+facts on its `device_auditor` record: `intel_integrity_failure_ms` (how long an invalid
+signature, rollback or release mismatch has been re-observed) and `intel_critical_failure_ms`
+(how long a critical feed has been failing in any way since its last success).
+`device_auditor/androdr_114_intel_integrity.yml` owns the policy: it fires at 1 hour of
+integrity failure (long enough to outlast the CDN's per-file caching right after a publish) or
+36 hours of any failure (three missed 12-hour refreshes).
+
 CI (`Validate rules.sha256 manifest`) re-verifies the signature against the signing keys on
 main. It catches mistakes, not a hostile PR. The security boundary is the keys built into
 the app.
