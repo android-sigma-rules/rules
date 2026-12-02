@@ -96,6 +96,37 @@ An `ioc-data` entry checked by hand (its reference is a PDF, or could not be fet
 
 `validate-ioc-data.py` rejects a malformed record and a PDF reference without one.
 
+## Publishing (signed releases)
+
+Every change to delivered content (the rules listed in `rules.txt`, `ioc-data/*.yml`, and the
+two manifests) ships only with a `release.json` signed by the maintainer's hardware key. The
+AndroDR app refuses unsigned, tampered or older releases.
+
+One-time setup: install the trusted signing tool from main. Never run the copy inside the
+repo; the tool refuses to.
+
+    mkdir -p ~/.local/share/androdr-signing && for f in scripts/sign-release.py validation/release_index.py; do git show origin/main:$f > ~/.local/share/androdr-signing/$(basename $f); done
+
+To sign, on the PR branch, after reviews pass and rebased on main:
+
+    python3 ~/.local/share/androdr-signing/sign-release.py --repo .
+
+Read the summary, type `y`, then use the fingerprint or PIN.
+
+Rules:
+- Sign last. Re-sign after any rebase.
+- Only touch the key for a signing you started.
+- If signed content turns out bad, publish a fresh signed release immediately (a re-sign
+  with no content change is enough).
+
+CI (`Validate rules.sha256 manifest`) re-verifies the signature against the signing keys on
+main. It catches mistakes, not a hostile PR. The security boundary is the keys built into
+the app.
+
+There are two keys: primary (fingerprint) and backup (PIN), both listed in
+`validation/allowed_signers`. Adding or removing a key is a PR signed by an existing key,
+plus an AndroDR app release.
+
 ## License
 
 CC-BY-4.0
