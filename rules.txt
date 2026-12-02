@@ -64,3 +64,4 @@ app_scanner/androdr_095_manic_mesh_relay.yml
 app_scanner/androdr_109_midnight_mimosa_enabler.yml
 battery_daily/androdr_110_known_bad_package_uninstalled.yml
 app_scanner/androdr_113_proxyware_bright_sdk.yml
+device_auditor/androdr_114_intel_integrity.yml
