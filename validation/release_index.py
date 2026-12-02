@@ -4,6 +4,7 @@ Shared by scripts/sign-release.py (owner signing) and rules-repo CI.
 """
 import hashlib
 import json
+import re
 
 FORMAT = 1
 RULES_MANIFEST = "rules.sha256"
@@ -59,4 +60,21 @@ def check(index_bytes: bytes, rules_manifest: bytes, ioc_manifest: bytes) -> lis
             problems.append(f"{name} hash mismatch: release.json has {got}, file is {expected}")
     if not problems and index_bytes != _canonical(obj):
         problems.append("release.json is not in canonical form (indent=2, key order, trailing newline)")
+    return problems
+
+
+_ENTRY = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*(/[A-Za-z0-9_][A-Za-z0-9_.\-]*)*\.yml$")
+
+
+def check_rules_entries(entries) -> list:
+    """Reject rules.txt entries that are not plain relative .yml paths.
+
+    Blocks git pathspec magic (':(exclude)...'), option-like '-x', absolute paths
+    and '..' segments, so a crafted entry cannot hide files from the owner's
+    pre-signing view or be misread by the manifest shell loop.
+    """
+    problems = []
+    for e in entries:
+        if not _ENTRY.fullmatch(e) or ".." in e.split("/"):
+            problems.append(f"rules.txt entry is not a plain relative .yml path: {e!r}")
     return problems

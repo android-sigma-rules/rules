@@ -71,6 +71,11 @@ def main():
                       cwd=REPO).returncode != 0:
         sys.exit("refusing: branch is not up to date with origin/main (fetch and rebase first)")
 
+    # 1b. rules.txt entries must be plain relative paths (no pathspec magic, no options).
+    bad = release_index.check_rules_entries(delivered_files())
+    if bad:
+        sys.exit("refusing: " + "; ".join(bad))
+
     # 2. Regenerate manifests.
     run(["bash", "-c", RULES_MANIFEST_CMD])
     run(["bash", "-c", IOC_MANIFEST_CMD])
@@ -83,9 +88,8 @@ def main():
 
     # 4. Show what is being signed.
     print(f"version: {version}")
-    print("changed delivered files vs origin/main:")
-    stat = git_out("diff", "--stat", "origin/main", "--", "rules.txt", *delivered_files(),
-                   "ioc-data/")
+    print("ALL changed files vs origin/main (unfiltered):")
+    stat = git_out("--literal-pathspecs", "diff", "--stat", "origin/main")
     print(stat.rstrip() or "  (none)")
     print(f"rules.sha256     sha256: {release_index._sha256(rules_manifest)}")
     print(f"ioc-data.sha256  sha256: {release_index._sha256(ioc_manifest)}")

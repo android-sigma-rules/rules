@@ -78,3 +78,18 @@ def test_check_rejects_bad_version_and_missing_manifest():
     del obj["manifests"]["ioc-data.sha256"]
     raw = (json.dumps(obj, indent=2) + "\n").encode()
     assert any("ioc-data.sha256" in p for p in ri.check(raw, b"a", b"b"))
+
+
+def test_rules_entries_accept_real_rules_txt():
+    entries = [l for l in (pathlib.Path(__file__).parent.parent / "rules.txt").read_text().splitlines() if l.strip()]
+    assert ri.check_rules_entries(entries) == []
+
+
+def test_rules_entries_reject_pathspec_exclude():
+    assert ri.check_rules_entries([":(exclude)app_scanner/x.yml"])
+
+
+def test_rules_entries_reject_bad_shapes():
+    for bad in ["-rf.yml", "/etc/x.yml", "a/../b.yml", "../b.yml", "a/b.txt", "a/b.yml\n", "a//b.yml", "a b.yml", ""]:
+        assert ri.check_rules_entries([bad]), bad
+    assert ri.check_rules_entries(["a/b_c-1.yml"]) == []
