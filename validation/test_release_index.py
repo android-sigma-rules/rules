@@ -4,6 +4,8 @@ import json
 import pathlib
 import sys
 
+import pytest
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import release_index as ri  # noqa: E402
 
@@ -109,3 +111,66 @@ def test_check_rejects_unknown_manifest_key():
     obj = json.loads(_build())
     obj["manifests"]["other.sha256"] = "0" * 64
     assert any("manifests keys" in p for p in ri.check(_raw(obj), b"a", b"b"))
+
+
+# --- check_signature_flags: SSHSIG blobs packed by hand ---------------------------------
+import base64  # noqa: E402
+import struct  # noqa: E402
+
+SK = b"sk-ssh-ed25519@openssh.com"
+
+
+def _s(b: bytes) -> bytes:
+    return struct.pack(">I", len(b)) + b
+
+
+def _sig(pub_type=SK, sig_type=SK, ns=b"androdr-intel-release", hash_alg=b"sha512", flags=0x05):
+    pub = _s(pub_type) + _s(b"\x01" * 32) + _s(b"application")
+    inner = _s(sig_type) + _s(b"\x02" * 64) + bytes([flags]) + struct.pack(">I", 7)
+    blob = b"SSHSIG" + struct.pack(">I", 1) + _s(pub) + _s(ns) + _s(b"") + _s(hash_alg) + _s(inner)
+    return _armor(blob)
+
+
+def _armor(blob: bytes) -> str:
+    b = base64.b64encode(blob).decode()
+    body = "\n".join(b[i:i + 70] for i in range(0, len(b), 70))
+    return f"-----BEGIN SSH SIGNATURE-----\n{body}\n-----END SSH SIGNATURE-----\n"
+
+
+def test_flags_accepts_real_format():
+    assert ri.check_signature_flags(_sig()) == []
+
+
+def test_flags_accepts_extra_flag_bits():
+    assert ri.check_signature_flags(_sig(flags=0x0d)) == []
+
+
+@pytest.mark.parametrize("flags", [0x00, 0x01, 0x04])
+def test_flags_rejects_missing_presence_or_verification(flags):
+    assert any("flags" in p for p in ri.check_signature_flags(_sig(flags=flags)))
+
+
+def test_flags_rejects_plain_ed25519():
+    p = ri.check_signature_flags(_sig(pub_type=b"ssh-ed25519", sig_type=b"ssh-ed25519"))
+    assert len(p) >= 2
+
+
+def test_flags_rejects_wrong_namespace():
+    assert ri.check_signature_flags(_sig(ns=b"git"))
+
+
+def test_flags_rejects_sha256():
+    assert ri.check_signature_flags(_sig(hash_alg=b"sha256"))
+
+
+def test_flags_rejects_truncated_at_every_length():
+    good = _sig()
+    raw = base64.b64decode("".join(good.splitlines()[1:-1]))
+    for n in range(len(raw)):
+        assert ri.check_signature_flags(_armor(raw[:n])), n
+
+
+@pytest.mark.parametrize("junk", ["", "garbage", "-----BEGIN SSH SIGNATURE-----\n!!!\n-----END SSH SIGNATURE-----",
+                                  "-----BEGIN SSH SIGNATURE-----\nU1NIU0lH\n-----END SSH SIGNATURE-----\n"])
+def test_flags_garbage_never_raises(junk):
+    assert ri.check_signature_flags(junk)

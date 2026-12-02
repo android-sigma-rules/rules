@@ -16,7 +16,8 @@ loud WARNING if the PR changes either file vs origin/main.
 
 It refuses on a dirty tree or a branch behind origin/main, checks every rules.txt entry,
 regenerates both manifests, shows ALL changes vs origin/main, asks for an explicit 'y',
-signs with the (hardware) release key, self-verifies against validation/allowed_signers,
+signs with the (hardware) release key, self-verifies against validation/allowed_signers and checks the signature records
+user presence + verification (fingerprint or PIN),
 and stages (never commits) the result. Anything signed is shippable.
 """
 import argparse
@@ -180,6 +181,9 @@ def main():
     with release.open("rb") as f:
         run(["ssh-keygen", "-Y", "verify", "-f", allowed_signers, "-I", PRINCIPAL,
              "-n", NAMESPACE, "-s", "release.json.sig"], stdin=f)
+    flag_problems = release_index.check_signature_flags(sig.read_text())
+    if flag_problems:
+        sys.exit("refusing: " + "; ".join(flag_problems))
     run(["git", "add", "rules.sha256", "ioc-data.sha256", "release.json", "release.json.sig"])
     print("signed, verified and staged. Review, then commit.")
 

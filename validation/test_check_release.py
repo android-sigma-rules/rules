@@ -54,12 +54,12 @@ def manifests(repo):
 
 def check(repo, base="base"):
     """Run the gate with the signer-options check bypassed (plain test keys cannot carry
-    verify-required); the CLI itself always enforces it, see test_cli_enforces_*."""
+    sk flags); the CLI itself always enforces it, see test_cli_enforces_*."""
     args = [sys.executable, "-c",
             "import importlib.util,sys;"
             f"s=importlib.util.spec_from_file_location('cr',{str(SCRIPT)!r});"
             "m=importlib.util.module_from_spec(s);s.loader.exec_module(m);"
-            f"import pathlib;e=m.run(pathlib.Path({str(repo)!r}),{base!r},enforce_signer_options=False);"
+            f"import pathlib;e=m.run(pathlib.Path({str(repo)!r}),{base!r},enforce_signature_flags=False);"
             "[print('::error::'+x) for x in e];"
             "sys.exit(1 if e else 0)"]
     return subprocess.run(args, capture_output=True, text=True)
@@ -211,38 +211,11 @@ def test_pathspec_magic_rules_entry_fails(env):
     assert "plain relative" in check(repo).stdout
 
 
-def test_signers_without_verify_required_fails():
-    line = 'androdr-release namespaces="androdr-intel-release" sk-ssh-ed25519@openssh.com AAAA k\n'
-    assert cr.check_signers_options(line)
-
-
-def test_signers_with_verify_required_passes():
-    line = ('androdr-release namespaces="androdr-intel-release",verify-required '
-            'sk-ssh-ed25519@openssh.com AAAA k\n# c\n\n')
-    assert cr.check_signers_options(line) == []
-
-
-def test_signers_one_bad_line_among_good_fails():
-    good = 'p namespaces="n",verify-required sk-ssh-ed25519@openssh.com AAAA k\n'
-    bad = 'p namespaces="n" sk-ssh-ed25519@openssh.com AAAA k\n'
-    assert len(cr.check_signers_options(good + bad)) == 1
-
-
-def test_signers_option_inside_quotes_does_not_count():
-    line = 'p namespaces="n,verify-required" ssh-ed25519 AAAA k\n'
-    assert cr.check_signers_options(line)
-
-
-def test_repo_allowed_signers_has_verify_required():
-    text = (HERE / "allowed_signers").read_text()
-    assert cr.check_signers_options(text) == []
-
-
-def test_cli_enforces_signer_options(env):
-    repo, a, _ = env  # plain key lines lack verify-required
+def test_cli_enforces_signature_flags(env):
+    repo, a, _ = env  # plain ed25519 signature has no sk flags block
     r = subprocess.run([sys.executable, str(SCRIPT), "--repo", str(repo), "--base-ref", "base"],
                        capture_output=True, text=True)
-    assert r.returncode == 1 and "lacks verify-required" in r.stdout
+    assert r.returncode == 1 and "::error::release.json.sig is malformed" in r.stdout
 
 
 def test_workflow_rejects_unsupported_events():
