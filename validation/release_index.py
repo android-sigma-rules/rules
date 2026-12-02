@@ -42,6 +42,8 @@ def check(index_bytes: bytes, rules_manifest: bytes, ioc_manifest: bytes) -> lis
         return ["release.json top level is not an object"]
 
     problems = []
+    if set(obj) != {"format", "version", "manifests"}:
+        problems.append(f"unexpected top-level keys: {sorted(obj)}")
     if obj.get("format") != FORMAT or isinstance(obj.get("format"), bool):
         problems.append(f"format must be {FORMAT}, got {obj.get('format')!r}")
     version = obj.get("version")
@@ -51,6 +53,8 @@ def check(index_bytes: bytes, rules_manifest: bytes, ioc_manifest: bytes) -> lis
     if not isinstance(manifests, dict):
         problems.append("manifests must be an object")
         return problems
+    if set(manifests) != {RULES_MANIFEST, IOC_MANIFEST}:
+        problems.append(f"unexpected manifests keys: {sorted(manifests)}")
     for name, data in ((RULES_MANIFEST, rules_manifest), (IOC_MANIFEST, ioc_manifest)):
         expected = _sha256(data)
         got = manifests.get(name)

@@ -1,11 +1,23 @@
 #!/usr/bin/env python3
 """Owner-run signing tool for the signed intel release (release.json + release.json.sig).
 
-Run on the PR branch as the LAST step before merge. It refuses on a dirty tree or a
-branch behind origin/main, regenerates both manifests with the documented commands,
-shows what is being signed, asks for an explicit 'y', signs with the (hardware) release
-key, self-verifies against validation/allowed_signers, and stages (never commits) the
-result. Anything signed is shippable.
+RUNBOOK - run a trusted copy installed from origin/main, NEVER the copy on the PR branch
+(a PR could alter the tool or release_index.py to hide changes or sign other bytes):
+
+    D=~/.local/share/androdr-signing; mkdir -p $D
+    git -C <repo> fetch origin
+    git -C <repo> show origin/main:scripts/sign-release.py     > $D/sign-release.py
+    git -C <repo> show origin/main:validation/release_index.py > $D/release_index.py
+    python3 $D/sign-release.py --repo <repo>
+
+Both files must sit in the same directory; release_index is imported from there, never
+from the repo. The tool refuses to run from inside the repo's work tree and prints a
+loud WARNING if the PR changes either file vs origin/main.
+
+It refuses on a dirty tree or a branch behind origin/main, checks every rules.txt entry,
+regenerates both manifests, shows ALL changes vs origin/main, asks for an explicit 'y',
+signs with the (hardware) release key, self-verifies against validation/allowed_signers,
+and stages (never commits) the result. Anything signed is shippable.
 """
 import argparse
 import json
@@ -15,15 +27,18 @@ import subprocess
 import sys
 import time
 
-REPO = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO / "validation"))
+SELF = pathlib.Path(__file__).resolve()
+sys.path.insert(0, str(SELF.parent))  # trusted release_index lives beside this file
 import release_index  # noqa: E402
+
+REPO = None  # set from --repo in main()
+TOOL_FILES = ("scripts/sign-release.py", "validation/release_index.py")
 
 NAMESPACE = "androdr-intel-release"
 PRINCIPAL = "androdr-release"
 DEFAULT_KEY = "~/.ssh/id_ed25519_sk_androdr_release"
 
-# Exact commands from CLAUDE.md.
+# Exact commands from CLAUDE.md (run under `set -euo pipefail`).
 RULES_MANIFEST_CMD = (
     'while read -r f; do printf \'%s  %s\\n\' "$(sha256sum "$f" | cut -d\' \' -f1)" "$f"; '
     "done < rules.txt > rules.sha256"
@@ -37,6 +52,36 @@ IOC_MANIFEST_CMD = (
 
 def run(args, **kw):
     return subprocess.run(args, cwd=REPO, check=True, text=True, **kw)
+
+
+def refuse_if_inside_repo(script: pathlib.Path, repo: pathlib.Path) -> None:
+    """Exit if the running tool lives inside the repo it is about to sign."""
+    script, repo = script.resolve(), repo.resolve()
+    if script == repo or repo in script.parents:
+        sys.exit(f"refusing: this tool ({script}) is inside the repo being signed ({repo}); "
+                 "install a trusted copy from origin/main (see the runbook in the docstring)")
+
+
+def tool_change_warning(repo: pathlib.Path) -> str:
+    """Loud WARNING text if the PR changes the signing tool files vs origin/main, else ''."""
+    changed = subprocess.run(["git", "--literal-pathspecs", "diff", "--name-only", "origin/main",
+                              "--", *TOOL_FILES], cwd=repo, check=True, text=True,
+                             capture_output=True).stdout.split()
+    if not changed:
+        return ""
+    return ("!!! WARNING: this PR changes the signing tooling vs origin/main: "
+            + ", ".join(changed) + " - review those changes before signing !!!")
+
+
+def check_entries_exist(repo: pathlib.Path, entries) -> list:
+    """Every rules.txt entry must be a regular file (not a symlink) inside the repo."""
+    root = repo.resolve()
+    problems = []
+    for e in entries:
+        p = repo / e
+        if p.is_symlink() or not p.is_file() or root not in p.resolve().parents:
+            problems.append(f"rules.txt entry is missing or not a regular file: {e!r}")
+    return problems
 
 
 def git_out(*args):
@@ -58,10 +103,16 @@ def delivered_files():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--repo", required=True, help="rules checkout to sign")
     ap.add_argument("--key", default=DEFAULT_KEY, help="signing key handle (default: %(default)s)")
-    ap.add_argument("--allowed-signers", default=str(REPO / "validation" / "allowed_signers"),
-                    help="allowed_signers file for self-verification (override for testing)")
+    ap.add_argument("--allowed-signers", default=None,
+                    help="allowed_signers file for self-verification "
+                         "(default: <repo>/validation/allowed_signers; override for testing)")
     args = ap.parse_args()
+    global REPO
+    REPO = pathlib.Path(args.repo).resolve()
+    refuse_if_inside_repo(SELF, REPO)
+    allowed_signers = args.allowed_signers or str(REPO / "validation" / "allowed_signers")
     key = os.path.expanduser(args.key)
 
     # 1. Clean tree, up to date with origin/main.
@@ -73,12 +124,13 @@ def main():
 
     # 1b. rules.txt entries must be plain relative paths (no pathspec magic, no options).
     bad = release_index.check_rules_entries(delivered_files())
+    bad += check_entries_exist(REPO, delivered_files())
     if bad:
         sys.exit("refusing: " + "; ".join(bad))
 
     # 2. Regenerate manifests.
-    run(["bash", "-c", RULES_MANIFEST_CMD])
-    run(["bash", "-c", IOC_MANIFEST_CMD])
+    run(["bash", "-c", "set -euo pipefail; " + RULES_MANIFEST_CMD])
+    run(["bash", "-c", "set -euo pipefail; " + IOC_MANIFEST_CMD])
     rules_manifest = (REPO / "rules.sha256").read_bytes()
     ioc_manifest = (REPO / "ioc-data.sha256").read_bytes()
 
@@ -87,6 +139,9 @@ def main():
     version = json.loads(index)["version"]
 
     # 4. Show what is being signed.
+    warning = tool_change_warning(REPO)
+    if warning:
+        print(warning)
     print(f"version: {version}")
     print("ALL changed files vs origin/main (unfiltered):")
     stat = git_out("--literal-pathspecs", "diff", "--stat", "origin/main")
@@ -106,7 +161,7 @@ def main():
 
     # 6. Self-verify, then stage (do not commit).
     with release.open("rb") as f:
-        run(["ssh-keygen", "-Y", "verify", "-f", args.allowed_signers, "-I", PRINCIPAL,
+        run(["ssh-keygen", "-Y", "verify", "-f", allowed_signers, "-I", PRINCIPAL,
              "-n", NAMESPACE, "-s", "release.json.sig"], stdin=f)
     run(["git", "add", "rules.sha256", "ioc-data.sha256", "release.json", "release.json.sig"])
     print("signed, verified and staged. Review, then commit.")

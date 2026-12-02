@@ -93,3 +93,19 @@ def test_rules_entries_reject_bad_shapes():
     for bad in ["-rf.yml", "/etc/x.yml", "a/../b.yml", "../b.yml", "a/b.txt", "a/b.yml\n", "a//b.yml", "a b.yml", ""]:
         assert ri.check_rules_entries([bad]), bad
     assert ri.check_rules_entries(["a/b_c-1.yml"]) == []
+
+
+def _raw(obj):
+    return (json.dumps(obj, indent=2) + "\n").encode()
+
+
+def test_check_rejects_unknown_top_level_key():
+    obj = json.loads(_build())
+    obj["extra"] = 1
+    assert any("top-level" in p for p in ri.check(_raw(obj), b"a", b"b"))
+
+
+def test_check_rejects_unknown_manifest_key():
+    obj = json.loads(_build())
+    obj["manifests"]["other.sha256"] = "0" * 64
+    assert any("manifests keys" in p for p in ri.check(_raw(obj), b"a", b"b"))
