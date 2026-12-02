@@ -90,14 +90,18 @@ jobs:
     name: Validate rules.sha256 manifest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0   # the release-signature step diffs against the base ref
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.11'
       - name: Install deps
         # The gate imports validate-rule.py for the shared NON_DELIVERABLE_DIRS
-        # constant, and that module imports yaml at load time.
-        run: pip install pyyaml
+        # constant, and that module imports yaml at load time. pytest runs the
+        # release-signature gate's own tests below.
+        run: pip install pyyaml pytest
       - name: Delivery-set gate (containment, uniqueness, id↔filename)
         # rules.txt is the security boundary devices actually fetch. This
         # gate rejects correlation/ and staging/ paths (cataloged, never
@@ -137,6 +141,28 @@ jobs:
             || { echo "::error::ioc-data.sha256 and ioc-data/ list different files"; exit 1; }
           sha256sum -c ioc-data.sha256 --strict --quiet \
             || { echo "::error::ioc-data.sha256 is stale. Regenerate: for f in \$(ls ioc-data/*.yml | sort); do printf '%s  %s\\n' \"\$(sha256sum \"\$f\" | cut -d' ' -f1)\" \"\$f\"; done > ioc-data.sha256"; exit 1; }
+      # Signed intel release. Lives in this required job on purpose: adding a job would
+      # change the required status checks. The trusted signer list is the BASE ref's
+      # validation/allowed_signers (a PR cannot add its own key); a missing release.json
+      # or release.json.sig fails.
+      - name: Release signature, manifest hashes and version bump
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=()
+          case "$EVENT" in
+            pull_request) base=(--base-ref "origin/$BASE_REF") ;;
+            push)
+              if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+                base=(--base-ref "$BEFORE")
+              fi ;;
+          esac
+          python3 validation/check-release.py "${base[@]}"
+      - name: Release-signature gate tests
+        run: python3 -m pytest validation/test_check_release.py -q
 
   validate-complementarity-changed:
     name: Complementarity (strict on changed files)
