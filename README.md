@@ -128,8 +128,26 @@ main. It catches mistakes, not a hostile PR. The security boundary is the keys b
 the app.
 
 There are two keys: primary (fingerprint) and backup (PIN), both listed in
-`validation/allowed_signers`. Adding or removing a key is a PR signed by an existing key,
-plus an AndroDR app release.
+`validation/allowed_signers` and both built into the app. Adding or removing a key is a PR
+signed by an existing key, plus an AndroDR app release.
+
+### Key rotation runbook
+
+- **Primary lost or broken.** Sign the next release with the backup key (PIN):
+  `--key ~/.ssh/id_ed25519_sk_androdr_release_backup`. Every installed app already trusts it,
+  so publishing continues with no app release. Then rotate (next item) so you have two keys
+  again.
+- **Adding a key (rotation).** Order matters, because installed apps only trust the keys
+  built into them:
+  1. Ship an AndroDR app release that trusts the new key (alongside a key you still hold).
+  2. Keep signing with a key that both old and new app versions trust until the fleet has
+     updated. Never sign with a key only the new app trusts early: every older install would
+     refuse that release and stay on its last content.
+  3. Only then add the new key to `validation/allowed_signers` (a PR signed by an existing
+     key) and, later, drop the retired key from the app.
+- **Both keys lost.** No release can be signed that existing installs accept. They keep the
+  last content they verified (spec 5.7: a key change needs an app release). Publish an app
+  release with new keys; content updates resume only for installs that take it.
 
 ## License
 
