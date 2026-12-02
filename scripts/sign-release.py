@@ -23,6 +23,7 @@ import argparse
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -71,6 +72,21 @@ def tool_change_warning(repo: pathlib.Path) -> str:
         return ""
     return ("!!! WARNING: this PR changes the signing tooling vs origin/main: "
             + ", ".join(changed) + " - review those changes before signing !!!")
+
+
+_IOC_NAME = re.compile(r"^ioc-data/[A-Za-z0-9._-]+\.yml$")
+
+
+def check_ioc_files(repo: pathlib.Path) -> list:
+    """ioc-data/*.yml must be non-empty, plain-named regular files (no symlinks) inside the repo."""
+    d = repo / "ioc-data"
+    names = sorted(f"ioc-data/{p.name}" for p in d.iterdir()) if d.is_dir() else []
+    names = [n for n in names if n.endswith(".yml") or (repo / n).is_symlink()]
+    if not names:
+        return ["ioc-data has no .yml files (an empty manifest must never be signed)"]
+    problems = [f"ioc-data entry has a non-plain name: {n!r}" for n in names if not _IOC_NAME.fullmatch(n)]
+    problems += check_entries_exist(repo, [n for n in names if _IOC_NAME.fullmatch(n)])
+    return problems
 
 
 def check_entries_exist(repo: pathlib.Path, entries) -> list:
@@ -125,6 +141,7 @@ def main():
     # 1b. rules.txt entries must be plain relative paths (no pathspec magic, no options).
     bad = release_index.check_rules_entries(delivered_files())
     bad += check_entries_exist(REPO, delivered_files())
+    bad += check_ioc_files(REPO)
     if bad:
         sys.exit("refusing: " + "; ".join(bad))
 

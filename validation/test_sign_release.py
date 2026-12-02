@@ -90,3 +90,33 @@ def test_symlink_entry_rejected(repos):
     assert sr.check_entries_exist(repos, ["r/link.yml"])
     assert sr.check_entries_exist(repos, ["r/a.yml"]) == []
     assert sr.check_entries_exist(repos, ["r/nope.yml"])
+
+
+def _run_tool(repos, tmp_path):
+    return subprocess.run([sys.executable, str(trusted_tool(tmp_path)), "--repo", str(repos),
+                           "--key", str(tmp_path / "nokey")], input="y\n", capture_output=True, text=True)
+
+
+def test_ioc_symlink_aborts_before_signing(repos, tmp_path):
+    (tmp_path / "outside.yml").write_text("x\n")
+    (repos / "ioc-data/evil.yml").symlink_to(tmp_path / "outside.yml")
+    git(repos, "add", "-A")
+    git(repos, "commit", "-qm", "symlink")
+    assert sr.check_ioc_files(repos)
+    r = _run_tool(repos, tmp_path)
+    assert r.returncode != 0 and "ioc-data/evil.yml" in r.stderr
+    assert not (repos / "release.json").exists()
+
+
+def test_zero_ioc_files_aborts(repos, tmp_path):
+    git(repos, "rm", "-q", "ioc-data/i.yml")
+    git(repos, "commit", "-qm", "empty")
+    assert sr.check_ioc_files(repos)
+    r = _run_tool(repos, tmp_path)
+    assert r.returncode != 0 and "no .yml files" in r.stderr
+
+
+def test_ioc_plain_name_and_ok(repos):
+    assert sr.check_ioc_files(repos) == []
+    (repos / "ioc-data/bad name.yml").write_text("x\n")
+    assert sr.check_ioc_files(repos)
