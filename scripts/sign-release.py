@@ -8,13 +8,14 @@ RUNBOOK - run a trusted copy installed from origin/main, NEVER the copy on the P
     git -C <repo> fetch origin
     git -C <repo> show origin/main:scripts/sign-release.py     > $D/sign-release.py
     git -C <repo> show origin/main:validation/release_index.py > $D/release_index.py
-    python3 $D/sign-release.py --repo <repo>
+    python3 $D/sign-release.py --repo <repo> --expect-head <reviewed commit sha>
 
 Both files must sit in the same directory; release_index is imported from there, never
 from the repo. The tool refuses to run from inside the repo's work tree and prints a
 loud WARNING if the PR changes either file vs origin/main.
 
-It refuses on a dirty tree or a branch behind origin/main, checks every rules.txt entry,
+It fetches origin, refuses unless HEAD is the reviewed commit named by --expect-head (full sha
+or a prefix of at least 12 hex characters), refuses on a dirty tree or a branch behind origin/main, checks every rules.txt entry,
 regenerates both manifests, shows ALL changes vs origin/main, asks for an explicit 'y',
 signs with the (hardware) release key, self-verifies against validation/allowed_signers and checks the signature records
 user presence + verification (fingerprint or PIN),
@@ -121,6 +122,8 @@ def delivered_files():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo", required=True, help="rules checkout to sign")
+    ap.add_argument("--expect-head", required=True, metavar="SHA",
+                    help="the reviewed commit (full sha or >= 12-char prefix); refuses unless it is HEAD")
     ap.add_argument("--key", default=DEFAULT_KEY, help="signing key handle (default: %(default)s)")
     ap.add_argument("--allowed-signers", default=None,
                     help="allowed_signers file for self-verification "
@@ -131,6 +134,18 @@ def main():
     refuse_if_inside_repo(SELF, REPO)
     allowed_signers = args.allowed_signers or str(REPO / "validation" / "allowed_signers")
     key = os.path.expanduser(args.key)
+
+    # 0. Fresh origin/main, and HEAD is exactly the commit that was reviewed.
+    fetched = subprocess.run(["git", "fetch", "origin"], cwd=REPO, capture_output=True, text=True)
+    if fetched.returncode != 0:
+        sys.exit(f"refusing: git fetch origin failed: {fetched.stderr.strip()}")
+    head = git_out("rev-parse", "HEAD").strip()
+    expect = args.expect_head.strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{12,40}", expect):
+        sys.exit("refusing: --expect-head must be at least 12 hex characters of the reviewed commit")
+    if not head.startswith(expect):
+        sys.exit(f"refusing: HEAD {head} does not match --expect-head {expect} "
+                 "(sign only the commit that was reviewed)")
 
     # 1. Clean tree, up to date with origin/main.
     if git_out("status", "--porcelain").strip():
@@ -160,12 +175,13 @@ def main():
     warning = tool_change_warning(REPO)
     if warning:
         print(warning)
+    print(f"HEAD: {head}")
     print(f"version: {version}")
-    print("ALL changed files vs origin/main (unfiltered):")
-    stat = git_out("--literal-pathspecs", "diff", "--stat", "origin/main")
+    print("ALL changed files vs origin/main (added, deleted, path; then mode changes):")
+    stat = git_out("--literal-pathspecs", "diff", "--numstat", "--summary", "--no-renames", "origin/main")
     print(stat.rstrip() or "  (none)")
-    print(f"rules.sha256     sha256: {release_index._sha256(rules_manifest)}")
-    print(f"ioc-data.sha256  sha256: {release_index._sha256(ioc_manifest)}")
+    print(f"rules.sha256     sha256: {release_index.sha256(rules_manifest)}")
+    print(f"ioc-data.sha256  sha256: {release_index.sha256(ioc_manifest)}")
     if input("Sign this release? Type y to continue: ").strip() != "y":
         sys.exit("aborted: nothing signed")
 

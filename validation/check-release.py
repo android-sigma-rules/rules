@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""CI gate for the signed intel release (release.json + release.json.sig).
+"""CI check for the signed intel release (release.json + release.json.sig).
+
+This is a mistake-guard, not a security boundary: a PR controls its own workflow and can
+change or skip this script. The boundary is the signing keys built into the app, which
+refuse anything not signed by the owner's hardware key.
 
 Checks, failing closed with ::error:: lines (exit 1):
   * release.json and release.json.sig exist and release.json is consistent with
@@ -12,8 +16,8 @@ Checks, failing closed with ::error:: lines (exit 1):
   * with --base-ref: if any delivered file changed vs the base, release.json's version
     must exceed the base's.
 
-The trusted signer list is the BASE ref's validation/allowed_signers, never the PR's, so a
-PR cannot add its own key and sign with it. Bootstrap exception: if the base has no such
+The signer list is the BASE ref's validation/allowed_signers, never the PR's, so an honest
+PR that adds a key cannot pass by signing with that new key. Bootstrap exception: if the base has no such
 file, the working tree's file is used and a ::notice:: is printed. Without --base-ref
 (workflow_dispatch, push with no usable "before") the working tree's file is used and no
 bump check runs.
@@ -75,7 +79,7 @@ def verify(signers, index: bytes, sig: pathlib.Path) -> bool:
 
 
 def check_bump(repo, base, index: bytes, errors):
-    changed = git(repo, "diff", "--name-only", "-z", f"{base}...HEAD", "--").stdout.decode().split("\0")
+    changed = git(repo, "diff", "--no-renames", "--name-only", "-z", f"{base}...HEAD", "--").stdout.decode().split("\0")
     deliv = delivered_paths(repo)
     hit = sorted(p for p in changed if p and (is_delivered(p) or p in deliv))
     if not hit:
@@ -128,6 +132,11 @@ def run(repo: pathlib.Path, base, enforce_signature_flags=True):
     return errors
 
 
+def escape_command(text: str) -> str:
+    """Escape text echoed into a ::error:: line so a file name cannot start a new workflow command."""
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base-ref", default=None, help="base commit/ref for bump + trusted signers")
@@ -135,7 +144,7 @@ def main():
     a = ap.parse_args()
     errors = run(pathlib.Path(a.repo).resolve(), a.base_ref)
     for e in errors:
-        print(f"::error::{e}")
+        print(f"::error::{escape_command(e)}")
     sys.exit(1 if errors else 0)
 
 

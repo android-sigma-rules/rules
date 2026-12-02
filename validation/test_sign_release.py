@@ -50,6 +50,20 @@ def trusted_tool(tmp_path):
     return d / "sign-release.py"
 
 
+def head(repo):
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True,
+                          text=True).stdout.strip()
+
+
+def _run_tool(repos, tmp_path, expect=None, answer="y\n", extra=()):
+    """Run a trusted copy; --expect-head defaults to the clone's real HEAD."""
+    args = [sys.executable, str(trusted_tool(tmp_path)), "--repo", str(repos),
+            "--key", str(tmp_path / "nokey"), *extra]
+    if expect is not False:
+        args += ["--expect-head", expect or head(repos)]
+    return subprocess.run(args, input=answer, capture_output=True, text=True)
+
+
 def test_refuses_when_tool_inside_repo(tmp_path):
     with pytest.raises(SystemExit) as e:
         sr.refuse_if_inside_repo(HERE.parent / "scripts" / "sign-release.py", HERE.parent)
@@ -60,8 +74,8 @@ def test_refuses_when_tool_inside_repo(tmp_path):
 def test_cli_refuses_in_repo_copy(repos):
     shutil.copy(HERE.parent / "scripts/sign-release.py", repos / "scripts")
     shutil.copy(HERE / "release_index.py", repos / "scripts")
-    r = subprocess.run([sys.executable, str(repos / "scripts/sign-release.py"), "--repo", str(repos)],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(repos / "scripts/sign-release.py"), "--repo", str(repos),
+                        "--expect-head", head(repos)], capture_output=True, text=True)
     assert r.returncode != 0 and "inside the repo" in r.stderr
 
 
@@ -78,8 +92,7 @@ def test_warning_when_tool_files_differ(repos):
 def test_missing_rules_entry_aborts_before_signing(repos, tmp_path):
     (repos / "rules.txt").write_text("r/a.yml\nr/missing.yml\n")
     git(repos, "commit", "-qam", "bad entry")
-    r = subprocess.run([sys.executable, str(trusted_tool(tmp_path)), "--repo", str(repos),
-                        "--key", str(tmp_path / "nokey")], input="y\n", capture_output=True, text=True)
+    r = _run_tool(repos, tmp_path)
     assert r.returncode != 0
     assert "r/missing.yml" in r.stderr
     assert not (repos / "release.json").exists()
@@ -92,9 +105,6 @@ def test_symlink_entry_rejected(repos):
     assert sr.check_entries_exist(repos, ["r/nope.yml"])
 
 
-def _run_tool(repos, tmp_path):
-    return subprocess.run([sys.executable, str(trusted_tool(tmp_path)), "--repo", str(repos),
-                           "--key", str(tmp_path / "nokey")], input="y\n", capture_output=True, text=True)
 
 
 def test_ioc_symlink_aborts_before_signing(repos, tmp_path):
@@ -120,3 +130,60 @@ def test_ioc_plain_name_and_ok(repos):
     assert sr.check_ioc_files(repos) == []
     (repos / "ioc-data/bad name.yml").write_text("x\n")
     assert sr.check_ioc_files(repos)
+
+
+def test_expect_head_is_required(repos, tmp_path):
+    r = _run_tool(repos, tmp_path, expect=False)
+    assert r.returncode != 0 and "--expect-head" in r.stderr
+
+
+def test_refuses_when_head_is_not_the_reviewed_commit(repos, tmp_path):
+    reviewed = head(repos)
+    (repos / "r/a.yml").write_text("pushed after review\n")
+    git(repos, "commit", "-qam", "late push")
+    r = _run_tool(repos, tmp_path, expect=reviewed)
+    assert r.returncode != 0 and "does not match --expect-head" in r.stderr
+    assert not (repos / "release.json").exists()
+
+
+def test_refuses_a_too_short_expect_head(repos, tmp_path):
+    r = _run_tool(repos, tmp_path, expect=head(repos)[:11])
+    assert r.returncode != 0 and "at least 12" in r.stderr
+
+
+def test_accepts_a_12_char_prefix(repos, tmp_path):
+    r = _run_tool(repos, tmp_path, expect=head(repos)[:12], answer="n\n")
+    assert "aborted: nothing signed" in r.stderr, r.stderr
+
+
+def test_refuses_when_fetch_fails(repos, tmp_path):
+    git(repos, "remote", "set-url", "origin", str(tmp_path / "gone.git"))
+    r = _run_tool(repos, tmp_path, answer="n\n")
+    assert r.returncode != 0 and "git fetch origin failed" in r.stderr
+    assert not (repos / "release.json").exists()
+
+
+def test_summary_names_head_and_exact_changes(repos, tmp_path):
+    (repos / "r/deep").mkdir()
+    (repos / "r/deep/with a long name that --stat would truncate.yml").write_text("x\ny\n")
+    (repos / "r/a.yml").write_text("a\nb\n")
+    git(repos, "add", "-A")
+    git(repos, "commit", "-qm", "change")
+    r = _run_tool(repos, tmp_path, answer="n\n")
+    assert f"HEAD: {head(repos)}" in r.stdout
+    assert "1\t0\tr/a.yml" in r.stdout
+    assert "2\t0\tr/deep/with a long name that --stat would truncate.yml" in r.stdout
+    assert "create mode 100644 r/deep/with a long name that --stat would truncate.yml" in r.stdout
+
+
+def test_summary_shows_a_rename_as_delete_and_add(repos, tmp_path):
+    git(repos, "mv", "r/a.yml", "r/b.yml")
+    (repos / "rules.txt").write_text("r/b.yml\n")
+    git(repos, "commit", "-qam", "rename")
+    r = _run_tool(repos, tmp_path, answer="n\n")
+    assert "delete mode 100644 r/a.yml" in r.stdout and "create mode 100644 r/b.yml" in r.stdout
+
+
+def test_tool_uses_public_sha256():
+    src = (HERE.parent / "scripts" / "sign-release.py").read_text()
+    assert "release_index.sha256(" in src and "_sha256" not in src

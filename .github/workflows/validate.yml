@@ -141,10 +141,14 @@ jobs:
             || { echo "::error::ioc-data.sha256 and ioc-data/ list different files"; exit 1; }
           sha256sum -c ioc-data.sha256 --strict --quiet \
             || { echo "::error::ioc-data.sha256 is stale. Regenerate: for f in \$(ls ioc-data/*.yml | sort); do printf '%s  %s\\n' \"\$(sha256sum \"\$f\" | cut -d' ' -f1)\" \"\$f\"; done > ioc-data.sha256"; exit 1; }
+      - name: Release-signature gate tests
+        run: python3 -m pytest validation/test_check_release.py -q
       # Signed intel release. Lives in this required job on purpose: adding a job would
-      # change the required status checks. The trusted signer list is the BASE ref's
-      # validation/allowed_signers (a PR cannot add its own key); a missing release.json
-      # or release.json.sig fails.
+      # change the required status checks. The signer list is the BASE ref's
+      # validation/allowed_signers; a missing release.json or release.json.sig fails.
+      # This catches mistakes, not a hostile PR: a PR controls its own workflow. The
+      # security boundary is the signing keys built into the app.
+      # The gate's own tests run first, so they still report on an unsigned PR.
       - name: Release signature, manifest hashes and version bump
         shell: bash
         env:
@@ -163,8 +167,6 @@ jobs:
             *) echo "::error::release-signature gate: unsupported event '$EVENT' (no base ref; refusing to trust the tree's own signers)"; exit 1 ;;
           esac
           python3 validation/check-release.py "${base[@]}"
-      - name: Release-signature gate tests
-        run: python3 -m pytest validation/test_check_release.py -q
 
   validate-complementarity-changed:
     name: Complementarity (strict on changed files)

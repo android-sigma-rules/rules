@@ -12,7 +12,7 @@ RULES_MANIFEST = "rules.sha256"
 IOC_MANIFEST = "ioc-data.sha256"
 
 
-def _sha256(data: bytes) -> str:
+def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
@@ -26,8 +26,8 @@ def build(main_version: int, now: int, rules_manifest: bytes, ioc_manifest: byte
         "format": FORMAT,
         "version": max(now, main_version + 1),
         "manifests": {
-            RULES_MANIFEST: _sha256(rules_manifest),
-            IOC_MANIFEST: _sha256(ioc_manifest),
+            RULES_MANIFEST: sha256(rules_manifest),
+            IOC_MANIFEST: sha256(ioc_manifest),
         },
     }
     return _canonical(obj)
@@ -57,7 +57,7 @@ def check(index_bytes: bytes, rules_manifest: bytes, ioc_manifest: bytes) -> lis
     if set(manifests) != {RULES_MANIFEST, IOC_MANIFEST}:
         problems.append(f"unexpected manifests keys: {sorted(manifests)}")
     for name, data in ((RULES_MANIFEST, rules_manifest), (IOC_MANIFEST, ioc_manifest)):
-        expected = _sha256(data)
+        expected = sha256(data)
         got = manifests.get(name)
         if got is None:
             problems.append(f"manifests is missing {name}")

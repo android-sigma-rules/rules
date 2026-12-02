@@ -222,3 +222,31 @@ def test_workflow_rejects_unsupported_events():
     wf = (HERE.parent / ".github/workflows/validate.yml").read_text()
     step = wf[wf.index('case "$EVENT" in'):wf.index("esac", wf.index('case "$EVENT" in'))]
     assert "workflow_dispatch)" in step and "*) echo \"::error::" in step
+
+
+def test_rename_out_of_delivery_needs_bump(env):
+    # With rename detection a moved ioc-data file shows only its new (undelivered) path.
+    repo, a, _ = env
+    (repo / "docs").mkdir()
+    git(repo, "mv", "ioc-data/x.yml", "docs/x.yml")
+    commit(repo)
+    r = check(repo)
+    assert r.returncode == 1 and "ioc-data/x.yml" in r.stdout
+
+
+def test_error_text_cannot_inject_workflow_commands():
+    assert cr.escape_command("a%b\r\nc") == "a%25b%0D%0Ac"
+
+
+def test_cli_escapes_error_lines(env, monkeypatch, capsys):
+    monkeypatch.setattr(cr, "run", lambda repo, base: ["evil\n::warning::x"])
+    monkeypatch.setattr(sys, "argv", ["check-release.py"])
+    with pytest.raises(SystemExit):
+        cr.main()
+    out = capsys.readouterr().out
+    assert out == "::error::evil%0A::warning::x\n"
+
+
+def test_signature_gate_tests_run_before_signature_step():
+    wf = (HERE.parent / ".github/workflows/validate.yml").read_text()
+    assert wf.index("pytest validation/test_check_release.py") < wf.index("python3 validation/check-release.py")

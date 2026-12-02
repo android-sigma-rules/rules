@@ -107,11 +107,15 @@ repo; the tool refuses to.
 
     mkdir -p ~/.local/share/androdr-signing && for f in scripts/sign-release.py validation/release_index.py; do git show origin/main:$f > ~/.local/share/androdr-signing/$(basename $f); done
 
-To sign, on the PR branch, after reviews pass and rebased on main:
+To sign, on the PR branch, after reviews pass and rebased on main, naming the commit the
+reviews approved (the full sha, or at least its first 12 characters):
 
-    python3 ~/.local/share/androdr-signing/sign-release.py --repo .
+    python3 ~/.local/share/androdr-signing/sign-release.py --repo . --expect-head <reviewed sha>
 
-Read the summary, type `y`, then use the fingerprint or PIN.
+The tool fetches origin first and refuses unless `HEAD` is that commit, so a push made after
+the review cannot be signed by accident. Read the summary (HEAD, version, and every changed
+file vs main with exact added/deleted line counts and mode changes), type `y`, then use the
+fingerprint or PIN.
 
 Rules:
 - Sign last. Re-sign after any rebase.
