@@ -91,7 +91,7 @@ services:
       unpatched_cve_id: { kind: raw_fact, type: string, description: "Comma-joined CVE IDs (derived field, not a constructor param)" }
       intel_stale_feed_count: { kind: raw_fact, type: int, description: "Number of threat-intelligence feeds that are stale" }
       intel_stale_critical_count: { kind: raw_fact, type: int, description: "Number of critical detection-content feeds (SIGMA rules, curated IOCs) that are stale" }
-      intel_integrity_failure: { kind: raw_fact, type: boolean, description: "A signed intel release failed verification (invalid signature, rollback, or a sustained release mismatch)" }
+      intel_integrity_failure: { kind: raw_fact, type: boolean, description: "An integrity failure (invalid signature, rollback, or release mismatch) that has persisted for at least 1 hour" }
 
   dns_monitor:
     model_class: DnsEvent
