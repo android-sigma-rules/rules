@@ -5,6 +5,7 @@ Checks, failing closed with ::error:: lines (exit 1):
   * release.json and release.json.sig exist and release.json is consistent with
     rules.sha256 / ioc-data.sha256 (validation/release_index.py) and rules.txt entries
     are plain relative .yml paths;
+  * every trusted signer line carries verify-required;
   * the signature verifies against the TRUSTED signer list, and a one-byte-tampered copy
     of release.json does not (self-test of the verifier);
   * with --base-ref: if any delivered file changed vs the base, release.json's version
@@ -19,6 +20,7 @@ bump check runs.
 import argparse
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -66,6 +68,21 @@ def trusted_signers(repo, base, tmp, errors):
     return p
 
 
+def check_signers_options(text: str) -> list:
+    """Every signer line must carry the verify-required option (hardware-key touch + PIN)."""
+    problems = []
+    for n, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split(None, 2)
+        # options may contain quoted commas (namespaces="a,b"); strip quoted values first
+        bare = re.sub(r'"[^"]*"', '""', parts[1]) if len(parts) > 1 else ""
+        if "verify-required" not in bare.split(","):
+            problems.append(f"{SIGNERS} line {n} lacks verify-required")
+    return problems
+
+
 def verify(signers, index: bytes, sig: pathlib.Path) -> bool:
     return subprocess.run(["ssh-keygen", "-Y", "verify", "-f", str(signers), "-I", PRINCIPAL,
                            "-n", NAMESPACE, "-s", str(sig)], input=index,
@@ -92,7 +109,7 @@ def check_bump(repo, base, index: bytes, errors):
                       f"delivered files changed: {', '.join(hit[:10])}")
 
 
-def run(repo: pathlib.Path, base):
+def run(repo: pathlib.Path, base, enforce_signer_options=True):
     errors = []
     if base is not None and git(repo, "rev-parse", "--verify", "--quiet", f"{base}^{{commit}}",
                                 check=False).returncode != 0:
@@ -113,6 +130,8 @@ def run(repo: pathlib.Path, base):
         [l for l in (repo / "rules.txt").read_text().splitlines() if l.strip()])
     with tempfile.TemporaryDirectory() as tmp:
         signers = trusted_signers(repo, base, tmp, errors)
+        if signers is not None and enforce_signer_options:
+            errors += check_signers_options(signers.read_text())
         if signers is not None:
             if not verify(signers, index, sig_f):
                 errors.append(f"{SIG} does not verify against the trusted {SIGNERS} "

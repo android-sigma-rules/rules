@@ -159,6 +159,8 @@ jobs:
               if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
                 base=(--base-ref "$BEFORE")
               fi ;;
+            workflow_dispatch) ;;  # no base: tree signers, no bump check
+            *) echo "::error::release-signature gate: unsupported event '$EVENT' (no base ref; refusing to trust the tree's own signers)"; exit 1 ;;
           esac
           python3 validation/check-release.py "${base[@]}"
       - name: Release-signature gate tests
