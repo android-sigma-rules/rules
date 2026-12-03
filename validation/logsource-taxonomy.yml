@@ -89,6 +89,8 @@ services:
       unpatched_cve_count: { kind: raw_fact, type: int, description: "Number of unpatched CVEs for this patch level" }
       unpatched_cves: { kind: raw_fact, type: list, description: "List of CveEntity objects" }
       unpatched_cve_id: { kind: raw_fact, type: string, description: "Comma-joined CVE IDs (derived field, not a constructor param)" }
+      intel_integrity_failure_ms: { kind: raw_fact, type: int, description: "Milliseconds the current integrity failure (invalid signature, rollback, or release mismatch) of a critical intel feed has been re-observed; 0 when there is none" }
+      intel_critical_failure_ms: { kind: raw_fact, type: int, description: "Milliseconds the current failure of any kind of a critical intel feed (SIGMA rules, curated IOCs) has been re-observed since its last success; 0 when there is none" }
 
   dns_monitor:
     model_class: DnsEvent

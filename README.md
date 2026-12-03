@@ -96,6 +96,67 @@ An `ioc-data` entry checked by hand (its reference is a PDF, or could not be fet
 
 `validate-ioc-data.py` rejects a malformed record and a PDF reference without one.
 
+## Publishing (signed releases)
+
+Every change to delivered content (the rules listed in `rules.txt`, `ioc-data/*.yml`, and the
+two manifests) ships only with a `release.json` signed by the maintainer's hardware key. The
+AndroDR app refuses unsigned, tampered or older releases.
+
+One-time setup: install the trusted signing tool from main. Never run the copy inside the
+repo; the tool refuses to.
+
+    mkdir -p ~/.local/share/androdr-signing && for f in scripts/sign-release.py validation/release_index.py; do git show origin/main:$f > ~/.local/share/androdr-signing/$(basename $f); done
+
+To sign, on the PR branch, after reviews pass and rebased on main, naming the commit the
+reviews approved (the full sha, or at least its first 12 characters):
+
+    python3 ~/.local/share/androdr-signing/sign-release.py --repo . --expect-head <reviewed sha>
+
+The tool fetches origin first and refuses unless `HEAD` is that commit, so a push made after
+the review cannot be signed by accident. Read the summary (HEAD, version, and every changed
+file vs main with exact added/deleted line counts and mode changes), type `y`, then use the
+fingerprint or PIN.
+
+Rules:
+- Sign last. Re-sign after any rebase.
+- Only touch the key for a signing you started.
+- If signed content turns out bad, publish a fresh signed release immediately (a re-sign
+  with no content change is enough).
+
+On the device, a refused release fails closed and is recorded per feed. The app emits two
+facts on its `device_auditor` record: `intel_integrity_failure_ms` (how long an invalid
+signature, rollback or release mismatch has been re-observed) and `intel_critical_failure_ms`
+(how long a critical feed has been failing in any way since its last success).
+`device_auditor/androdr_114_intel_integrity.yml` owns the policy: it fires at 1 hour of
+integrity failure (long enough to outlast the CDN's per-file caching right after a publish) or
+36 hours of any failure (three missed 12-hour refreshes).
+
+CI (`Validate rules.sha256 manifest`) re-verifies the signature against the signing keys on
+main. It catches mistakes, not a hostile PR. The security boundary is the keys built into
+the app.
+
+There are two keys: primary (fingerprint) and backup (PIN), both listed in
+`validation/allowed_signers` and both built into the app. Adding or removing a key is a PR
+signed by an existing key, plus an AndroDR app release.
+
+### Key rotation runbook
+
+- **Primary lost or broken.** Sign the next release with the backup key (PIN):
+  `--key ~/.ssh/id_ed25519_sk_androdr_release_backup`. Every installed app already trusts it,
+  so publishing continues with no app release. Then rotate (next item) so you have two keys
+  again.
+- **Adding a key (rotation).** Order matters, because installed apps only trust the keys
+  built into them:
+  1. Ship an AndroDR app release that trusts the new key (alongside a key you still hold).
+  2. Keep signing with a key that both old and new app versions trust until the fleet has
+     updated. Never sign with a key only the new app trusts early: every older install would
+     refuse that release and stay on its last content.
+  3. Only then add the new key to `validation/allowed_signers` (a PR signed by an existing
+     key) and, later, drop the retired key from the app.
+- **Both keys lost.** No release can be signed that existing installs accept. They keep the
+  last content they verified (spec 5.7: a key change needs an app release). Publish an app
+  release with new keys; content updates resume only for installs that take it.
+
 ## License
 
 CC-BY-4.0
