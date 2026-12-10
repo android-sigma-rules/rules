@@ -5337,13 +5337,6 @@ entries:
     description: 'TgToxic Android banking trojan C2 domain (ThreatFox, tagged unregistered/PrivaraUnmask, confidence 50-75, first seen 2026-12-02..04). Remediation: uninstall unknown sideloaded apps, revoke accessibility access, and contact your bank.'
     source: threatfox
     reference: feed:threatfox#TgToxic
-  - indicator: ctrl.a4e77140e7.com
-    family: TgToxic
-    category: MALWARE
-    severity: HIGH
-    description: 'TgToxic Android banking trojan C2 domain (ThreatFox, tagged unregistered/PrivaraUnmask, confidence 50-75, first seen 2026-12-02..04). Remediation: uninstall unknown sideloaded apps, revoke accessibility access, and contact your bank.'
-    source: threatfox
-    reference: feed:threatfox#TgToxic
 
   # Bazuka (sweep 2026-12-10, threat_research)
   - indicator: brokerok.org
@@ -5390,34 +5383,6 @@ entries:
     reference: https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
 
   # TZRat (sweep 2026-12-10, threat_research)
-  - indicator: v3.p9a.xyz
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Android/Spy.TZRat.A) C2 server that analysed samples contacted (ESET, 2026-12-01).
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
-  - indicator: v2.p9a.xyz
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
-  - indicator: v5.p9a.xyz
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
-  - indicator: 3z4.xyz
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
   - indicator: a2d.pw
     family: TZRat
     category: MALWARE
@@ -5433,41 +5398,6 @@ entries:
     source: threat_research
     reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
   - indicator: 13d.pw
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
-  - indicator: 2x1.xyz
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
-  - indicator: g5k.xyz
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
-  - indicator: 1f46k.sbs
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
-  - indicator: 3gi8r.sbs
-    family: TZRat
-    category: MALWARE
-    severity: HIGH
-    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
-    source: threat_research
-    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
-  - indicator: l9t.xyz
     family: TZRat
     category: MALWARE
     severity: HIGH
@@ -5541,48 +5471,6 @@ entries:
     reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
 
   # GreedyRat (sweep 2026-12-10, threat_research)
-  - indicator: aibigdatausa.com
-    family: GreedyRat
-    category: MALWARE
-    severity: HIGH
-    description: 'GreedyRat (daemon12138) proxyjacking / cloud-phone botnet infrastructure on compromised Android TV boxes: C2, OTA, payload or reporting host (XLab, 2026-11). A hit means the box is likely compromised; reflash firmware from a trusted source or retire the device.'
-    source: threat_research
-    reference: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
-  - indicator: s.aibigdatausa.com
-    family: GreedyRat
-    category: MALWARE
-    severity: HIGH
-    description: 'GreedyRat (daemon12138) proxyjacking / cloud-phone botnet infrastructure on compromised Android TV boxes: C2, OTA, payload or reporting host (XLab, 2026-11). A hit means the box is likely compromised; reflash firmware from a trusted source or retire the device.'
-    source: threat_research
-    reference: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
-  - indicator: oss.aibigdatausa.com
-    family: GreedyRat
-    category: MALWARE
-    severity: HIGH
-    description: 'GreedyRat (daemon12138) proxyjacking / cloud-phone botnet infrastructure on compromised Android TV boxes: C2, OTA, payload or reporting host (XLab, 2026-11). A hit means the box is likely compromised; reflash firmware from a trusted source or retire the device.'
-    source: threat_research
-    reference: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
-  - indicator: ota.aibigdatausa.com
-    family: GreedyRat
-    category: MALWARE
-    severity: HIGH
-    description: 'GreedyRat (daemon12138) proxyjacking / cloud-phone botnet infrastructure on compromised Android TV boxes: C2, OTA, payload or reporting host (XLab, 2026-11). A hit means the box is likely compromised; reflash firmware from a trusted source or retire the device.'
-    source: threat_research
-    reference: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
-  - indicator: iot.pansy.pw
-    family: GreedyRat
-    category: MALWARE
-    severity: HIGH
-    description: 'GreedyRat (daemon12138) proxyjacking / cloud-phone botnet infrastructure on compromised Android TV boxes: C2, OTA, payload or reporting host (XLab, 2026-11). A hit means the box is likely compromised; reflash firmware from a trusted source or retire the device.'
-    source: threat_research
-    reference: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
-  - indicator: oss.pansy.pw
-    family: GreedyRat
-    category: MALWARE
-    severity: HIGH
-    description: 'GreedyRat (daemon12138) proxyjacking / cloud-phone botnet infrastructure on compromised Android TV boxes: C2, OTA, payload or reporting host (XLab, 2026-11). A hit means the box is likely compromised; reflash firmware from a trusted source or retire the device.'
-    source: threat_research
-    reference: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
   - indicator: dfa.tg56789.com
     family: GreedyRat
     category: MALWARE

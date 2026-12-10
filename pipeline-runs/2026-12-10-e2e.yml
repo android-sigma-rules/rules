@@ -1,14 +1,15 @@
 # 2026-12-10 e2e sweep (workflow wf_9f5f9c9d-ce1): 7 feeds + discover top 5 (Walletlink, CyberSuperMan, ARTEX, CyberStrikeAI, Bazuka).
 # 1 rule candidate (androdr-122, staged) and 148 IOC candidates (108 valid + 40 rejected on reference prefix only).
-# Committed: 134 IOC entries (malware-hashes 78, c2-domains 45, package-names 11); all FOUND at Gate 2b,
+# Committed: 118 IOC entries (malware-hashes 78, c2-domains 29, package-names 11); all FOUND at Gate 2b,
 # validate-ioc-data and strict complementarity pass.
+# Removed after approval (owner, 2026-12-10, same ruling as 2026-11-29): 16 domains already covered by the on-device
+#   HaGeZi TIF list (exact or parent label). Step 6.5 / kotlin-mirror-feeds.yml does not check HaGeZi.
 # Not candidates (Android names below the discover top-5 cut, for a later sweep): Keenadu (preinstalled firmware,
 #   securelist 2026-11-25), GravityRAT (Lookout 2026-11-17), ArcticRAT (Zimperium 2026-11-12), SMS of Death
 #   (zero-click SMS flaw), SilentAir / LIMINAL PANDA (operator intrusion), APT29 mobile watering hole.
 #   CyberSuperMan / CyberStrikeAI / ARTEX and Walletlink: no Android component, nothing emitted.
 # Tracker list: refresh (Step 6.7) not run by the e2e workflow; skipped this run.
-# HaGeZi TIF overlap (not checked by Step 6.5, as on 2026-11-29; owner to decide): 16 committed domains are
-#   already covered by the on-device HaGeZi TIF list (exact or parent): ctrl.a4e77140e7.com, v3.p9a.xyz, v2.p9a.xyz, v5.p9a.xyz, 3z4.xyz, 2x1.xyz, g5k.xyz, 1f46k.sbs, 3gi8r.sbs, l9t.xyz, aibigdatausa.com, s.aibigdatausa.com, oss.aibigdatausa.com, ota.aibigdatausa.com, iot.pansy.pw, oss.pansy.pw.
+# Approval-without-modification trend: 1.00 -> 0.33 -> 0.48 -> 0.06 -> 0.76 (this run).
 run: '2026-12-10'
 mode: e2e
 candidates:
@@ -382,9 +383,9 @@ candidates:
   reason: 'Owner judgement: dropped at HitL (reviewer-flagged ThreatFox confidence-50 domain).'
   failure_class: fp_risk
 - id: ctrl.a4e77140e7.com
-  verdict: approved
-  reason: ''
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: hava540derece.com
   verdict: rejected
   reason: 'Owner judgement: dropped at HitL (reviewer-flagged ThreatFox confidence-50 domain).'
@@ -422,25 +423,21 @@ candidates:
   reason: ''
   failure_class: null
 - id: v3.p9a.xyz
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: v2.p9a.xyz
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: v5.p9a.xyz
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: 3z4.xyz
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: a2d.pw
   verdict: approved
   reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
@@ -457,30 +454,25 @@ candidates:
     to threat_research reference_prefixes, entry unchanged.
   failure_class: null
 - id: 2x1.xyz
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: g5k.xyz
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: 1f46k.sbs
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: 3gi8r.sbs
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: l9t.xyz
-  verdict: approved
-  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
-    to threat_research reference_prefixes, entry unchanged.
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: com.node.quick.pure
   verdict: approved
   reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
@@ -577,17 +569,17 @@ candidates:
     to threat_research reference_prefixes, entry unchanged.
   failure_class: null
 - id: aibigdatausa.com
-  verdict: approved
-  reason: ''
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: s.aibigdatausa.com
-  verdict: approved
-  reason: ''
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: oss.aibigdatausa.com
-  verdict: approved
-  reason: ''
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: sh.aibigdatausa.com
   verdict: rejected
   reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
@@ -595,13 +587,13 @@ candidates:
     8.2); re-add with a reference that lists the host literally.'
   failure_class: unverifiable_provenance
 - id: ota.aibigdatausa.com
-  verdict: approved
-  reason: ''
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: iot.pansy.pw
-  verdict: approved
-  reason: ''
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: dhcp.pansy.pw
   verdict: rejected
   reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
@@ -615,9 +607,9 @@ candidates:
     8.2); re-add with a reference that lists the host literally.'
   failure_class: unverifiable_provenance
 - id: oss.pansy.pw
-  verdict: approved
-  reason: ''
-  failure_class: null
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
 - id: emqx.supbox.net
   verdict: rejected
   reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
@@ -676,7 +668,7 @@ candidates:
   failure_class: unverifiable_provenance
 totals:
   candidates: 149
-  approved: 129
+  approved: 113
   approved_with_modification: 6
-  rejected: 14
-  approval_without_modification_rate: 0.87
+  rejected: 30
+  approval_without_modification_rate: 0.76
