@@ -1,0 +1,61 @@
+title: Sideloaded app with accessibility service requesting WRITE_SECURE_SETTINGS (ADB self-grant takeover)
+id: androdr-122
+status: experimental
+category: incident
+description: >
+    An app installed outside the device's trusted stores declares an
+    accessibility service AND requests android.permission.WRITE_SECURE_SETTINGS,
+    a signature/development permission that an ordinary app can only hold if it
+    is granted over an ADB shell. Two Android fraud families disclosed in late
+    2026 use this ADB self-grant chain: TZRat (ESET, 2026-12-01) uses its
+    accessibility service to turn on Developer options and Wireless debugging
+    behind a fake system-update overlay, pairs the phone with its own adbd
+    (paired device 'tz-admin@android'), grants itself WRITE_SECURE_SETTINGS and
+    rewrites enabled_accessibility_services so its access cannot be turned off;
+    Bazuka (ThreatFabric, 2026-11) captures the Wireless-debugging pairing PIN
+    through accessibility and grants itself permissions over a local ADB shell.
+    Godfather Tech builds (CloudSEK, 2026-11) also request WRITE_SECURE_SETTINGS.
+    Sideloaded accessibility access alone is already reported by androdr-012
+    (high), so every match here also matches androdr-012; this rule is level
+    medium and singles out the narrower self-grant pattern because its
+    remediation differs: the user must also turn off Wireless debugging and
+    revoke ADB pairings, or the malware can re-grant itself after removal of
+    its accessibility access. ACTIVATION: matches only on app builds emitting
+    requested_permissions (AndroDR #317+) with the trusted-installer lookup
+    wired (#136 Phase 2); older binaries fail closed and silently skip.
+author: AndroDR AI Pipeline
+date: 2026/12/10
+references:
+    - https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+    - https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
+    - https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+tags:
+    - attack.t1453
+    - attack.t1626
+logsource:
+    product: androdr
+    service: app_scanner
+detection:
+    selection:
+        is_system_app: false
+        has_accessibility_service: true
+        requested_permissions: "android.permission.WRITE_SECURE_SETTINGS"
+    store_installed:
+        installer|ioc_lookup: trusted_installer_db
+    condition: selection and not store_installed
+level: medium
+falsepositives:
+    - "Power-user tools installed outside a trusted store that legitimately combine an accessibility service with an ADB-granted WRITE_SECURE_SETTINGS: Key Mapper (F-Droid build), Button Mapper-style key/button remappers and automation apps such as MacroDroid or the directly purchased Tasker APK when sideloaded, and system-UI tweakers. F-Droid is not in trusted_installer_db, so every F-Droid install of these apps matches. There is deliberately no known-good exemption: a genuinely sideloaded app can never reach a trusted-installer-gated exemption, so every match needs user judgement."
+    - "The rule matches the REQUESTED permission, not a confirmed grant; an app that requests WRITE_SECURE_SETTINGS but was never granted it over ADB still matches."
+    - "A non-system OEM preload (for example an updated OEM accessibility or keyboard app) that requests WRITE_SECURE_SETTINGS would match, because is_known_oem_app is a judgment field and cannot be used to exempt it. This is rare."
+display:
+    category: app_risk
+    icon: developer_mode
+    triggered_title: "Accessibility + Secure-Settings Self-Grant (Sideloaded)"
+    evidence_type: none
+remediation:
+    - "This sideloaded app can read and control your screen (accessibility) and asks for a protected permission that can only be granted through developer debugging (ADB). Fraud malware such as TZRat and Bazuka uses this to switch on Wireless debugging by itself, grant itself extra powers and stop you from turning its access off."
+    - "If you did not knowingly set up this app with a computer over ADB, first open Settings > System > Developer options: turn off Wireless debugging, tap 'Revoke USB debugging authorizations', and remove any paired device you do not recognise (for example 'tz-admin@android'). Turn Developer options off if you do not use them. Do this before uninstalling, so the app cannot grant itself its powers again."
+    - "Then uninstall it: Settings > Apps > [this app] > Uninstall. If uninstall is blocked, check Settings > Security > Device admin apps and remove the app there if it is listed there. If the app reopens settings or blocks you, restart in Safe Mode and uninstall it from there."
+implies_flags:
+    - sideloaded
