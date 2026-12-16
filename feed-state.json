@@ -1,38 +1,38 @@
 {
   "version": 2,
-  "last_full_sweep": "2026-11-29",
+  "last_full_sweep": "2026-12-10",
   "feeds": {
     "threatfox": {
-      "last_seen_timestamp": "2026-11-28T20:12:52Z",
-      "ioc_data_last_write": "2026-11-02T22:30:00Z"
+      "last_seen_timestamp": "2026-12-10T13:26:30Z",
+      "ioc_data_last_write": "2026-12-10T14:16:38Z"
     },
     "malwarebazaar": {
-      "last_seen_timestamp": "2026-11-28T11:51:18Z",
-      "ioc_data_last_write": "2026-11-29T12:11:21Z"
+      "last_seen_timestamp": "2026-12-10T09:32:28Z",
+      "ioc_data_last_write": "2026-12-10T14:16:38Z"
     },
     "asb": {
-      "last_seen_timestamp": "2026-11-29T00:00:00Z",
-      "last_bulletin": "2026-11-01"
+      "last_seen_timestamp": "2026-12-10T13:38:09Z",
+      "last_bulletin": "2026-12-01"
     },
     "nvd": {
-      "last_seen_timestamp": "2026-11-29T11:36:02Z",
-      "last_modified": "2026-11-29T11:36:00.000Z"
+      "last_seen_timestamp": "2026-12-10T13:37:47Z",
+      "last_modified": "2026-12-10T13:37:46.000Z"
     },
     "stalkerware_indicators": {
-      "last_seen_timestamp": "2026-11-29T00:00:00Z",
+      "last_seen_timestamp": "2026-12-10T00:00:00Z",
       "last_commit_sha": "426156175adc84af7fbdd41486c046f9ecb40436",
       "ioc_data_last_write": "2026-11-02T22:30:00Z"
     },
     "attack_mobile": {
-      "last_seen_timestamp": "2026-11-29T00:00:00Z",
+      "last_seen_timestamp": "2026-12-10T00:00:00Z",
       "last_version": "v20.1"
     },
     "amnesty": {
-      "last_seen_timestamp": "2026-11-29T00:00:00Z",
+      "last_seen_timestamp": "2026-12-10T00:00:00Z",
       "ioc_data_last_write": "2026-08-21T18:50:00Z"
     },
     "prodaft": {
-      "last_seen_timestamp": "2026-11-29T00:00:00Z",
+      "last_seen_timestamp": "2026-12-10T00:00:00Z",
       "last_commit_sha": "6ecbec2f66cf18ea869e596ef451a072539ae588",
       "ioc_data_last_write": "2026-07-03T12:00:00Z"
     },
@@ -44,32 +44,36 @@
   "discover": {
     "sources": {
       "securelist": {
-        "last_seen_timestamp": "2026-11-02T08:00:24Z",
-        "last_post_url": "https://securelist.com/tr/cyberstrikeai-attacks/121715/"
+        "last_seen_timestamp": "2026-12-08T07:05:39Z",
+        "last_post_url": "https://securelist.com/kaspersky-security-bulletin-2026-statistics/122209/"
       },
       "google-tag": {
-        "last_seen_timestamp": "2026-10-21T17:00:00Z",
-        "last_post_url": "https://blog.google/security/chrome-now-warns-before-insecure-http-connections/"
+        "last_seen_timestamp": "2026-12-03T22:26:00Z",
+        "last_post_url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
       },
       "threatfabric": {
-        "last_seen_timestamp": "2026-08-20T00:00:00Z",
-        "last_post_url": "https://www.threatfabric.com/blogs/manic-blend-between-banking-malware-and-spyware"
+        "last_seen_timestamp": "2026-12-03T10:00:02Z",
+        "last_post_url": "https://www.threatfabric.com/blogs/fusion-fireside-22-exploring-the-mitre-fight-fraud-framework-f3-with-mike-cunningham"
       },
       "group-ib": {
-        "last_seen_timestamp": "2026-10-29T00:00:00Z",
-        "last_post_url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/"
+        "last_seen_timestamp": "2026-12-10T00:00:00Z",
+        "last_post_url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/"
       },
       "welivesecurity": {
-        "last_seen_timestamp": "2026-10-30T15:03:14Z",
-        "last_post_url": "https://www.welivesecurity.com/en/videos/month-security-tony-anscombe-october-2026/"
+        "last_seen_timestamp": "2026-11-19T08:00:00Z",
+        "last_post_url": "https://www.welivesecurity.com/en/internet-of-things/iot-devices-no-longer-supported-smart-home-safe/"
       },
       "zimperium": {
-        "last_seen_timestamp": "2026-10-29T00:00:00Z",
-        "last_post_url": "https://zimperium.com/blog/inside-coruna-and-darksword-chains-from-web-lures-to-ios-exploitation"
+        "last_seen_timestamp": "2026-12-09T00:00:00Z",
+        "last_post_url": "https://zimperium.com/blog/mobile-threat-watch/bazuka-combines-multiple-mobile-fraud-tactics-into-a-single-malware-framework"
       },
       "cleafy": {
-        "last_seen_timestamp": "2026-09-28T00:00:00Z",
-        "last_post_url": "https://cleafy.com/cleafy-labs/from-blackcat-to-panda-workshop-inside-the-evolving-c2-panel-behind-rathat"
+        "last_seen_timestamp": "2026-12-10T00:00:00Z",
+        "last_post_url": "https://www.cleafy.com/cleafy-labs/walletlink-a-malicious-browser-extension-adapted-for-fraud-operations"
+      },
+      "lookout": {
+        "last_seen_timestamp": "2026-11-17T00:00:00Z",
+        "last_post_url": "https://www.lookout.com/threat-intelligence/article/gravityrat-spyware"
       }
     }
   }

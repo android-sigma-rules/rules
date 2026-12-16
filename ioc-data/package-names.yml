@@ -1,4 +1,4 @@
-version: "2026-04-17"
+version: "2026-12-10"
 description: "Known malicious Android package names"
 sources:
   - stalkerware-indicators
@@ -1173,3 +1173,84 @@ entries:
   description: XCPE dropper disguised as a system app, installs monetization modules (GTIG 2026-11-02)
   source: threat_research
   reference: https://cloud.google.com/blog/topics/threat-intelligence/shutting-the-door-on-the-xcpe-botnet
+
+# Bazuka (sweep 2026-12-10, threat_research)
+- indicator: com.tiktok.premium.pro
+  family: Bazuka
+  category: MALWARE
+  severity: HIGH
+  description: Bazuka fraud-framework stager package that the adult-themed 'TikTok18 premium' dropper installs and launches (ThreatFabric, 2026-11). Uninstall it and check Accessibility and Developer options > Wireless debugging.
+  source: threat_research
+  reference: https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
+
+# Godfather Tech (sweep 2026-12-10, threat_research)
+- indicator: com.node.quick.pure
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, recovered customer build (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: com.tool.move.good
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, recovered customer build (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: com.ninja.magic.safe
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, recovered customer build (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: com.acjvxogy.dfmtdk
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, trojanised PicsArt build (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: net.mobile.gateway.sn55
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, recovered customer build (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: com.icontrol.protector
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, recovered customer build (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: com.ref.labagent
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, recovered customer build (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: com.se.lfi.p00
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, config-shell package (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: com.se.lfi.p01
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, config-shell package (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+- indicator: com.se.lfi.p11
+  family: Godfather Tech
+  category: MALWARE
+  severity: HIGH
+  description: Godfather Tech (Flying Eagle builder) Android RAT/banking-fraud toolkit, config-shell package (CloudSEK, 2026-11). Distinct from the GodFather banking trojan. Package names change per buyer; uninstall and revoke Accessibility/device admin.
+  source: threat_research
+  reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal

@@ -1,0 +1,674 @@
+# 2026-12-10 e2e sweep (workflow wf_9f5f9c9d-ce1): 7 feeds + discover top 5 (Walletlink, CyberSuperMan, ARTEX, CyberStrikeAI, Bazuka).
+# 1 rule candidate (androdr-122, staged) and 148 IOC candidates (108 valid + 40 rejected on reference prefix only).
+# Committed: 118 IOC entries (malware-hashes 78, c2-domains 29, package-names 11); all FOUND at Gate 2b,
+# validate-ioc-data and strict complementarity pass.
+# Removed after approval (owner, 2026-12-10, same ruling as 2026-11-29): 16 domains already covered by the on-device
+#   HaGeZi TIF list (exact or parent label). Step 6.5 / kotlin-mirror-feeds.yml does not check HaGeZi.
+# Not candidates (Android names below the discover top-5 cut, for a later sweep): Keenadu (preinstalled firmware,
+#   securelist 2026-11-25), GravityRAT (Lookout 2026-11-17), ArcticRAT (Zimperium 2026-11-12), SMS of Death
+#   (zero-click SMS flaw), SilentAir / LIMINAL PANDA (operator intrusion), APT29 mobile watering hole.
+#   CyberSuperMan / CyberStrikeAI / ARTEX and Walletlink: no Android component, nothing emitted.
+# Tracker list: refresh (Step 6.7) not run by the e2e workflow; skipped this run.
+# Approval-without-modification trend: 1.00 -> 0.33 -> 0.48 -> 0.06 -> 0.76 (this run).
+run: '2026-12-10'
+mode: e2e
+candidates:
+- id: androdr-122
+  verdict: approved_with_modification
+  reason: 'Owner: approved at level medium, not high (androdr-012 already reports every sideloaded accessibility app at high).
+    Gate-5 suggestions applied: Wireless-debugging/ADB-revoke step moved before uninstall, Safe Mode fallback, device-admin
+    step says ''if it is listed there'', concrete false-positive apps named (Key Mapper F-Droid build, Button Mapper-style
+    remappers, MacroDroid, sideloaded Tasker APK), OEM-preload falsepositives line. WRITE_SECURE_SETTINGS added to validation/android-permissions.txt.
+    Gate 4 dry run passed (2 TP, 4 TN). Staged only.'
+  failure_class: severity_judgment
+- id: 19d27e68984140597887aded6c8f28ab3244ef868dee9f9a875693ed9d1c2d64
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 4199b93cf93c93bf522dcd68dacb75ed26e0855fff9e6d35a803d3e418c74dc2
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: fa49c318c1a30b3337b91b5a93fc41362a58eb08ced9f9d7fc7ac8597f569eed
+  verdict: approved_with_modification
+  reason: 'Owner: family normalized ''BTMOB RAT'' -> ''BTMOB'' (matches existing entries); reference feed:threatfox#BTMOB.'
+  failure_class: other
+- id: ed7f47c7a81a8f8e6be0607c981f2a2bf40a5c1c559f3a618cc16908bdea91c5
+  verdict: approved_with_modification
+  reason: 'Owner: family normalized ''BTMOB RAT'' -> ''BTMOB'' (matches existing entries); reference feed:threatfox#BTMOB.'
+  failure_class: other
+- id: 4fddc17236e97894c1e3f880f9817ba6d6dc00973940e651719e128e18723d3d
+  verdict: approved_with_modification
+  reason: 'Owner: family normalized ''BTMOB RAT'' -> ''BTMOB'' (matches existing entries); reference feed:threatfox#BTMOB.'
+  failure_class: other
+- id: 61a97ae0164a7ea9518743a3b93de3bb575f6597230fb7b03308753372f9449d
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: db9a8545823708bb75d9c26de670b7992bdc1665b738cf718cf8e8ea93be2b70
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 8f7d1aa678f0cc3d034741551f8646d55d1ff8b1cb3354a481ec8fd729f58760
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 0803dd53044fb19c33b1e88b7c2b95221c05a5ebc0d5ae9861f0a9a453c781d7
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 23b6ace910f1dd504d6742a12212f2f2e6de31a538e3d65f63d6d7217b638804
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 906b60c391e3c6eb1339c229d9b363c7328b358e82ab0e9d52bc09fafccd0724
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: c97d122e03baf3af3e0f08bb824a09f548fff7632c2cf57e8a4045a5384b35f2
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 5f34b290546233f5a0b0404ecae85065c14d1f6cf7b64d3e831f2c3abd961921
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: c7e2992683068bb7a009a171ce153230d0765aa67f80b1b5131ea393dd331a97
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 08e3acedf73c4afb4f892247ba8aa6e509536da21041b7dac27ecb34055100df
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 1b26798b1f24efebb25ee3aada6b2fe839092cf1446590126fc9d7f2aef859a8
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 63adb18eedc45d7b86b27d8c6528f434694067f95c9e147908b32f86a5f5b1b8
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: a3f34d065042eafca5d65d33067690ef9778703839afac0d6051d2015764ad18
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 72e823720de7729df6012279c218efa63e2284c0a6782508dd778cd8f598cf06
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: a6085e59a590cad9f29ee7fe63aa3c1f6a86a0907a5cd1c471ace7deb3dd1607
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 34ce416c6ba5c713f6dd27582a904f253c2f17b214bae05cfccb20ae4ca2f9e0
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 376081baca43d41c57bac3c32f4526b503345060a915781547d0f6702eeab21f
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 5a7462bc4b5bb98fc1b008f934b3aff3b8f618c99c5d77f382a74f442b2cafa6
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 87547dd64276010cb82dd08ec096b02c95a58d48c404117e878912bda269b40b
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 4303380ba579a91c4e96529dea973887dff06547d9ad37d893cdee682dd3edd3
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 5aff69ab509ee373c8806b17d5bf17c1d06b256dc509c2ec23f7f225bd30ee53
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 5099fe0d3cf3abad4eb5f216d8f46408dcf45a91cbe0477e2d9ded2f388408f9
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 27d4dd70bcb720d0ecf171f1434d37d80035a9413eccd84164d26be155bc7733
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 71c4785260ff6b5a4015dae0eb8d9a893a1d8969b2ad96c3474a00bc66819be9
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 284a3b72d6404b65c386c0fd20726e791757b74bbaa0b8ab0cdcee57569a2483
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 7f30a6421ee8a75d87add37e53583b101a332d234ac03c58281fa4adb8e8faf9
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 71f51de9416c10af28c9d16caa0d4005402c8a44590949bd0bd2128521c84b6e
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: af09da8f3b498445172a772ccf7c772a6c4e1f7d2cea2aaa9b3305b4af9ee1f3
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 2444732cc40f7aa737490710c534fd18ccf1a1e8948a9b7deb0f303379230d58
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 9f4ba1779040997801324fcee30307dedb2975aa20aaca599430520d5ddc2965
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 551a70127fc6d64de19fb1b5833fbfe0c58142dad815936b232b93ca09d1643a
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: ee296c1eb7121b35bd08e8b3285b5d367650a637692f616e90cc1396bb45698e
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 2ab68cab5a7bdb38b701bb02e0fed2ab4dc12836d9df50241a549163f4cff771
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 338827a3952584966445b757ad09929a9270746cb853f0978a087f883880a9e1
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 7c46bf981b952099e3e81291b8949eb40f794336b6dfeb6157b9a57929b002ed
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 2f72b18ada113306f202a4bf771197c63f4a1d717b1251c275dff7b05951cd3e
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 0422019cef72c1e65a48b1a4c3f79a56ced405dd0483ca8f139d823548c2b7ba
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: b2cd41cbc894edbec76463b46210552b741c69f24eede49e802f05edc28e9824
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: ed0d34c0d8a5d0296580c9c4e18644b12d91c7739ea57a1408eb3cd944bbda83
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: a5827e34fef0301cf0b5b3486ca9e9ff53cb6e0e61a4e003a0e3205f564c1526
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 49e94f45d76167630284c02d66b188e860780c32af060014d6487aa96ae35044
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: e11d45a034c55c30cc48b6f4cd3e5aa86a24b76adbcf3fb29d50212e28c34312
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: fc1de96e807a64a34eda182e9d8273b65bf4315ca4a727281e280e111e42e0dd
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 767006622fd36a4ebbcf3416e9e779a9e4f91581c60411b1bd4cbf753d838dd2
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: e33e0e623528c21c0e8271495b03c3e730943765167e3a8e261c489e99086897
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 9fd75097d8dd66f0a421d2e7130c8474e31ae811aa5bdaff03eebcde277f0a15
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 4e1e5af3170e1d47435d6f6352169e885e7401e9fb42f601fda5ffec36c05be5
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: f1110340ebd515e0b2d8f2e6ca3412e254d7af25c72a9edceaa6ee01cd8fc279
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: d0dd92b217a827c00935475de878c38419f0e90fee51da336d5ad7ee5a5a4811
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 8292c7ee91ac5233901895aa95e1bf3d2c28d71704194b6a66fdd0ef6a28fc59
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 4fc57cbb6911f63cbaac72624078e10fa7f6c940485f3bcb92aad289a1798ab4
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 0079f40f2b299cfc479f2f1f3a351503d4710fa7e692a28b61660ae5556042e5
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: a2ca87cf4506cb624e66e3c89574b41ce7e59c4ee103e46c6006fa148fc4da1b
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 99800101105de2f9620f7370df1c58556bef707f0a24bcb2aa08290daef4a62f
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 4d217b507d560f77600de80313d50677c3049319cfd11501c3a56324226d752f
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 4bd98941a6fd7e4aab034ada77949c95665b668d013ec23ab48a9adacd81c3de
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: d8db8ea7152d8ec7411dec03afa2a98228803afe92bbf85b9d9a9328f596b762
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 8fc0d755b0076b580067d11468195ae4666da23998a6f0e4e6f529dcea507e28
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: df42eaeee45948203ce98de827d05374645f220adc63e1c9854d3fe2b603d6c7
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: f046b50166c8229b49839eeebcc7fd14bf3f198e4ec1bfde8a5b271e1407dec5
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 4d572669d6000304a692874c1583021dfdb4f2f113ea487e470f7e4c486e503a
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 3cb8711a51331123247476eef768c435d6286a21cd8ac5479a6276349632c82b
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 6e7c435eb3a492dc11fce7660b8c833a5cb27f3d7f394ee39e1c2bd5194011d9
+  verdict: approved_with_modification
+  reason: Reference fixed from /tree/master/tzrat to /blob/master/tzrat/samples.sha256 (validator allows blob/master or raw);
+    rejected by the workflow, approved by the owner after the fix.
+  failure_class: other
+- id: 405e5db480051b5ec14886d8089bf47577a4e0e2be21119eef2eefd8ab4b1f74
+  verdict: approved_with_modification
+  reason: Reference fixed from /tree/master/tzrat to /blob/master/tzrat/samples.sha256 (validator allows blob/master or raw);
+    rejected by the workflow, approved by the owner after the fix.
+  failure_class: other
+- id: f55c4621bf09b497b71beb55da8fa16ed1a7c8b5f60b2274f9289f4de4166ffe
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: 749a7ad0e6135b08ec594a1b909563e850b443bf6a20c3f890b6296bbb77b7ca
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: b5c1612bb553597105ad39c2bdb8f29daf94563c54889731cd0b6ee2aff05a13
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: fd813ab6570c596784b460e8d4006041b0480df29aef6b331c75d47f73d6b4d2
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: 136752b4546400eae540bb594173fe1b71938cc607f5ec5e454c510512b7617b
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: 6395097d1684d2e738b7356c7c8f444faccf2252643dc1037525c13897c49a3c
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: 4a41cbd3afee7bf08f3538f606f454035f04424a1f6174a26bcc47daf75416f0
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: www.firmwaresystemupdate.com
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: reklamruyasibursa.com.tr
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: smoothcbots.xyz
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 1323fdghhoo1.top
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 1327fdghhoo1.top
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 1324fdghhoo1.top
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: 123fdghhoo1.top
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: ctrl.a4e77140e7.republican
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: ctrl.a4e77140e7.info
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: ctrl.cffcad8e6e.edu
+  verdict: rejected
+  reason: 'Owner judgement: dropped at HitL (reviewer-flagged ThreatFox confidence-50 domain).'
+  failure_class: fp_risk
+- id: ctrl.a4e77140e7.com
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: hava540derece.com
+  verdict: rejected
+  reason: 'Owner judgement: dropped at HitL (reviewer-flagged ThreatFox confidence-50 domain).'
+  failure_class: fp_risk
+- id: vpnlocal.app
+  verdict: rejected
+  reason: 'Owner judgement: dropped at HitL (reviewer-flagged ThreatFox confidence-50 domain).'
+  failure_class: fp_risk
+- id: com.tiktok.premium.pro
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: brokerok.org
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: c2ws.brokerok.org
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: c2data.brokerok.org
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: c2proxy.brokerok.org
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: c2api.brokerok.org
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: gargona.cash
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: v3.p9a.xyz
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: v2.p9a.xyz
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: v5.p9a.xyz
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: 3z4.xyz
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: a2d.pw
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: 4ad.pw
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: 13d.pw
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: 2x1.xyz
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: g5k.xyz
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: 1f46k.sbs
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: 3gi8r.sbs
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: l9t.xyz
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: com.node.quick.pure
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: com.tool.move.good
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: com.ninja.magic.safe
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: com.acjvxogy.dfmtdk
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: net.mobile.gateway.sn55
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: com.icontrol.protector
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: com.ref.labagent
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: com.se.lfi.p00
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: com.se.lfi.p01
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: com.se.lfi.p11
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: ts5025.cc
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: s95.cn
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: mc.333.autos
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: xfxf.liconsinc.top
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: admins.xiongmaodaxia.top
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: beta666888.cc
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: esou.bond
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: alidown3.com
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: zj410wtg7.apkdown1.lol
+  verdict: approved
+  reason: Rejected by the workflow on reference prefix only; owner added https://www.eset.com/blog/ and https://www.cloudsek.com/blog/
+    to threat_research reference_prefixes, entry unchanged.
+  failure_class: null
+- id: aibigdatausa.com
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: s.aibigdatausa.com
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: oss.aibigdatausa.com
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: sh.aibigdatausa.com
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: ota.aibigdatausa.com
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: iot.pansy.pw
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: dhcp.pansy.pw
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: location.pansy.pw
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: oss.pansy.pw
+  verdict: rejected
+  reason: Already in the HaGeZi TIF list the app downloads on-device; Step 6.5 does not check HaGeZi (owner, 2026-12-10)
+  failure_class: duplicate_semantics
+- id: emqx.supbox.net
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: r2.supbox.net
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: ipfly.supbox.xyz
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: dfa.tg56789.com
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: paimon.alldata.cc
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: jp.videoyyy.com
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: cp.ketts.online
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: nas-lh.com
+  verdict: approved
+  reason: ''
+  failure_class: null
+- id: pub-438fd3e4cac34ec2a42d78b3819f70bc.r2.dev
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+- id: pub-cb179cd018c041348be41cd19c82bf40.r2.dev
+  verdict: rejected
+  reason: 'Owner approved, but Gate 2b NOT_FOUND: the XLab GreedyRat report writes this host in a broken defang (''name[.tld''
+    with no closing bracket) or split by markup, so the checker cannot match it. NOT_FOUND cannot be verified by hand (dispatcher
+    8.2); re-add with a reference that lists the host literally.'
+  failure_class: unverifiable_provenance
+totals:
+  candidates: 149
+  approved: 113
+  approved_with_modification: 6
+  rejected: 30
+  approval_without_modification_rate: 0.76

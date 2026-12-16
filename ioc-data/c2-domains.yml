@@ -1,4 +1,4 @@
-version: "2026-04-17"
+version: "2026-12-10"
 description: "Known command-and-control domains for Android malware"
 sources:
   - stalkerware-indicators
@@ -5264,3 +5264,224 @@ entries:
     source: "threat_research"
     reference: https://blazskufca.com/projects/webos-brightdata/
     block_by_default: true
+
+  # FurBall (sweep 2026-12-10, threatfox)
+  - indicator: www.firmwaresystemupdate.com
+    family: FurBall
+    category: NATION_STATE_SPYWARE
+    severity: CRITICAL
+    description: FurBall Android surveillanceware (APT-C-50 / Domestic Kitten) C2 / payload host (ThreatFox, first seen 2026-12-09; payload URLs /mmh and /oth on this host). Remove the app that contacted this domain and treat the device as compromised.
+    source: threatfox
+    reference: feed:threatfox#FurBall
+
+  # Alien (sweep 2026-12-10, threatfox)
+  - indicator: reklamruyasibursa.com.tr
+    family: Alien
+    category: MALWARE
+    severity: HIGH
+    description: Alien (AlienBot) Android banking trojan C2 domain (ThreatFox, first seen 2026-12-08, tags PrivaraUnmask/unregistered). Uninstall the app that contacted this domain and change banking credentials from a clean device.
+    source: threatfox
+    reference: feed:threatfox#Alien
+
+  # Oscorp (sweep 2026-12-10, threatfox)
+  - indicator: smoothcbots.xyz
+    family: Oscorp
+    category: MALWARE
+    severity: HIGH
+    description: Oscorp (UBEL) Android banking trojan C2 domain (ThreatFox, first seen 2026-12-08, confidence 50, tag unregistered). Uninstall the app that contacted this domain and change banking credentials from a clean device.
+    source: threatfox
+    reference: feed:threatfox#Oscorp
+
+  # SharkBot (sweep 2026-12-10, threatfox)
+  - indicator: 1323fdghhoo1.top
+    family: SharkBot
+    category: MALWARE
+    severity: HIGH
+    description: 'SharkBot Android banking trojan DGA C2 domain (ThreatFox, tagged DGA/unregistered, confidence 50, first seen 2026-12-03..04). Remediation: uninstall unknown sideloaded apps, revoke accessibility access, and contact your bank.'
+    source: threatfox
+    reference: feed:threatfox#SharkBot
+  - indicator: 1327fdghhoo1.top
+    family: SharkBot
+    category: MALWARE
+    severity: HIGH
+    description: 'SharkBot Android banking trojan DGA C2 domain (ThreatFox, tagged DGA/unregistered, confidence 50, first seen 2026-12-03..04). Remediation: uninstall unknown sideloaded apps, revoke accessibility access, and contact your bank.'
+    source: threatfox
+    reference: feed:threatfox#SharkBot
+  - indicator: 1324fdghhoo1.top
+    family: SharkBot
+    category: MALWARE
+    severity: HIGH
+    description: 'SharkBot Android banking trojan DGA C2 domain (ThreatFox, tagged DGA/unregistered, confidence 50, first seen 2026-12-03..04). Remediation: uninstall unknown sideloaded apps, revoke accessibility access, and contact your bank.'
+    source: threatfox
+    reference: feed:threatfox#SharkBot
+  - indicator: 123fdghhoo1.top
+    family: SharkBot
+    category: MALWARE
+    severity: HIGH
+    description: 'SharkBot Android banking trojan DGA C2 domain (ThreatFox, tagged DGA/unregistered, confidence 50, first seen 2026-12-03..04). Remediation: uninstall unknown sideloaded apps, revoke accessibility access, and contact your bank.'
+    source: threatfox
+    reference: feed:threatfox#SharkBot
+
+  # TgToxic (sweep 2026-12-10, threatfox)
+  - indicator: ctrl.a4e77140e7.republican
+    family: TgToxic
+    category: MALWARE
+    severity: HIGH
+    description: 'TgToxic Android banking trojan C2 domain (ThreatFox, tagged unregistered/PrivaraUnmask, confidence 50-75, first seen 2026-12-02..04). Remediation: uninstall unknown sideloaded apps, revoke accessibility access, and contact your bank.'
+    source: threatfox
+    reference: feed:threatfox#TgToxic
+  - indicator: ctrl.a4e77140e7.info
+    family: TgToxic
+    category: MALWARE
+    severity: HIGH
+    description: 'TgToxic Android banking trojan C2 domain (ThreatFox, tagged unregistered/PrivaraUnmask, confidence 50-75, first seen 2026-12-02..04). Remediation: uninstall unknown sideloaded apps, revoke accessibility access, and contact your bank.'
+    source: threatfox
+    reference: feed:threatfox#TgToxic
+
+  # Bazuka (sweep 2026-12-10, threat_research)
+  - indicator: brokerok.org
+    family: Bazuka
+    category: MALWARE
+    severity: HIGH
+    description: Bazuka bot C2 / data-channel / panel WebSocket infrastructure (ThreatFabric, 2026-11).
+    source: threat_research
+    reference: https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
+  - indicator: c2ws.brokerok.org
+    family: Bazuka
+    category: MALWARE
+    severity: HIGH
+    description: Bazuka bot C2 / data-channel / panel WebSocket infrastructure (ThreatFabric, 2026-11).
+    source: threat_research
+    reference: https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
+  - indicator: c2data.brokerok.org
+    family: Bazuka
+    category: MALWARE
+    severity: HIGH
+    description: Bazuka bot C2 / data-channel / panel WebSocket infrastructure (ThreatFabric, 2026-11).
+    source: threat_research
+    reference: https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
+  - indicator: c2proxy.brokerok.org
+    family: Bazuka
+    category: MALWARE
+    severity: HIGH
+    description: Bazuka bot C2 / data-channel / panel WebSocket infrastructure (ThreatFabric, 2026-11).
+    source: threat_research
+    reference: https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
+  - indicator: c2api.brokerok.org
+    family: Bazuka
+    category: MALWARE
+    severity: HIGH
+    description: Bazuka bot C2 / data-channel / panel WebSocket infrastructure (ThreatFabric, 2026-11).
+    source: threat_research
+    reference: https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
+  - indicator: gargona.cash
+    family: Bazuka
+    category: MALWARE
+    severity: HIGH
+    description: Bazuka direct C2 server (170.168.61.117), live at research time (ThreatFabric, 2026-11).
+    source: threat_research
+    reference: https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all
+
+  # TZRat (sweep 2026-12-10, threat_research)
+  - indicator: a2d.pw
+    family: TZRat
+    category: MALWARE
+    severity: HIGH
+    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
+    source: threat_research
+    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+  - indicator: 4ad.pw
+    family: TZRat
+    category: MALWARE
+    severity: HIGH
+    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
+    source: threat_research
+    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+  - indicator: 13d.pw
+    family: TZRat
+    category: MALWARE
+    severity: HIGH
+    description: TZRat (Tianze Remote Control) admin-panel domain found by ESET via Censys (ESET, 2026-12-01); operator-controlled infrastructure, not observed as the C2 of analysed samples.
+    source: threat_research
+    reference: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+
+  # Godfather Tech (sweep 2026-12-10, threat_research)
+  - indicator: ts5025.cc
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - indicator: s95.cn
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - indicator: mc.333.autos
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - indicator: xfxf.liconsinc.top
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - indicator: admins.xiongmaodaxia.top
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - indicator: beta666888.cc
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - indicator: esou.bond
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - indicator: alidown3.com
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - indicator: zj410wtg7.apkdown1.lol
+    family: Godfather Tech
+    category: MALWARE
+    severity: HIGH
+    description: Godfather Tech (Flying Eagle) C2, panel or payload-distribution domain from CloudSEK's network indicator table (CloudSEK, 2026-11).
+    source: threat_research
+    reference: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+
+  # GreedyRat (sweep 2026-12-10, threat_research)
+  - indicator: dfa.tg56789.com
+    family: GreedyRat
+    category: MALWARE
+    severity: HIGH
+    description: 'GreedyRat (daemon12138) proxyjacking / cloud-phone botnet infrastructure on compromised Android TV boxes: C2, OTA, payload or reporting host (XLab, 2026-11). A hit means the box is likely compromised; reflash firmware from a trusted source or retire the device.'
+    source: threat_research
+    reference: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
+  - indicator: nas-lh.com
+    family: GreedyRat
+    category: MALWARE
+    severity: HIGH
+    description: 'GreedyRat (daemon12138) proxyjacking / cloud-phone botnet infrastructure on compromised Android TV boxes: C2, OTA, payload or reporting host (XLab, 2026-11). A hit means the box is likely compromised; reflash firmware from a trusted source or retire the device.'
+    source: threat_research
+    reference: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
