@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "version": 1797425494,
+  "version": 1798289084,
   "manifests": {
-    "rules.sha256": "b96075cecac4ec5cb65dbe9b26db23657a361cd6fea4d54b342ec3820236ba42",
+    "rules.sha256": "d7353a3f9b6fec687e2b1c724f14b85381f10731787e75d9b11e6977aa80fef4",
     "ioc-data.sha256": "cca872a5993c0ee47be66298dd4d537149a369af79f12730bb85c87a72aa2733"
   }
 }

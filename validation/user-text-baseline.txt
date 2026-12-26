@@ -1,0 +1,12 @@
+# Rules whose user-facing text still carries maintainer notes (issue numbers, internal
+# names, rule IDs). validate-rule.py skips check_user_facing_text for these IDs only.
+# Never add one: rewrite the text instead. test_validate_rule_lints.py fails when a
+# listed rule is already clean, so this list can only shrink.
+androdr-078
+androdr-088
+androdr-089
+androdr-092
+androdr-093
+androdr-094
+androdr-109
+androdr-110

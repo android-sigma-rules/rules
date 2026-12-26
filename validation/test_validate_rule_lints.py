@@ -10,6 +10,7 @@ Run:
 """
 import copy
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -1218,3 +1219,51 @@ def test_non_mapping_logsource_is_reported_not_a_crash(tmp_path):
     assert r.returncode != 0
     assert "Traceback" not in r.stderr, r.stderr
     assert "logsource" in (r.stdout + r.stderr)
+
+
+# ---------- maintainer notes in user-facing text ----------
+
+
+@pytest.mark.parametrize("overrides, expected", [
+    ({"description": "It flagged six store-installed apps on a clean device (#331)."}, "an issue number"),
+    ({"description": "The original receiver_audit shape of this rule."}, "an internal name"),
+    ({"description": "Companion to androdr-020."}, "a rule ID"),
+    ({"remediation": ["Uninstall the app.", "See #331."]}, "remediation is shown to users"),
+    ({"display": {**APP_BASE["display"], "guidance": "REVIEW -- see androdr-012"}}, "display.guidance is shown"),
+])
+def test_maintainer_notes_in_user_facing_text_are_rejected(tmp_path, overrides, expected):
+    r = run_validator_on(tmp_path, make_app_rule(**overrides))
+    assert r.returncode == 1
+    assert expected in r.stderr
+
+
+@pytest.mark.parametrize("overrides", [
+    {"description": "A file was found at {file_path}."},
+    {"description": "Placeholder, see #331.", "enabled": False},
+])
+def test_placeholders_and_disabled_rules_are_exempt_from_the_wording_check(tmp_path, overrides):
+    r = run_validator_on(tmp_path, make_app_rule(**overrides))
+    assert "shown to users" not in r.stderr
+
+
+def test_user_text_baseline_only_lists_rules_that_still_need_a_rewrite():
+    # The ratchet: rewriting a rule's text means deleting its baseline line.
+    spec = importlib.util.spec_from_file_location("validate_rule", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    delivered = [yaml.safe_load(p.read_text()) for p in REPO.glob("*/androdr_*.yml") if p.parent.name != "staging"]
+    offending = {r["id"] for r in delivered if module.check_user_facing_text(r)}
+    assert offending == module.load_user_text_baseline(THIS_DIR / "user-text-baseline.txt")
+
+
+# ---------- Samsung Internet ad blocker exemption ----------
+
+
+def test_samsung_browser_exemption_is_identical_in_both_rules_and_needs_a_certificate():
+    blocks = [
+        yaml.safe_load((REPO / "app_scanner" / name).read_text())["detection"]["samsung_browser_adblocker"]
+        for name in ("androdr_010_sideloaded_app.yml", "androdr_066_boot_persistence.yml")
+    ]
+    assert blocks[0] == blocks[1]
+    assert set(blocks[0]) == {"installer", "cert_hash"}
+    assert all(re.fullmatch(r"[0-9a-f]{64}", h) for h in blocks[0]["cert_hash"])

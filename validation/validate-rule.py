@@ -448,6 +448,49 @@ def check_guidance_level_coherence(rule: dict) -> list[str]:
     return []
 
 
+# Text a phone shows to its user must not carry notes meant for maintainers.
+MAINTAINER_TEXT = (
+    ("an issue number", re.compile(r"#\d+")),
+    ("an internal name", re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b")),
+    ("a rule ID", re.compile(r"\bandrodr-(?:corr-)?\d+\b")),
+)
+
+
+def check_user_facing_text(rule: dict) -> list[str]:
+    """Reject maintainer notes in the description, remediation or guidance.
+
+    AndroDR prints all three as they stand. Notes belong in YAML comments.
+    Rules that never show a finding (disabled, or suppress_finding) are exempt,
+    and so are {placeholders}, which the app fills in.
+    """
+    display = rule.get("display") if isinstance(rule.get("display"), dict) else {}
+    if rule.get("enabled") is False or display.get("suppress_finding"):
+        return []
+    remediation = rule.get("remediation")
+    texts = {
+        "description": rule.get("description"),
+        "remediation": " ".join(map(str, remediation)) if isinstance(remediation, list) else remediation,
+        "display.guidance": display.get("guidance"),
+    }
+    errors = []
+    for name, value in texts.items():
+        shown = re.sub(r"\{[^}]*\}", "", str(value or ""))
+        for what, pattern in MAINTAINER_TEXT:
+            hit = pattern.search(shown)
+            if hit:
+                errors.append(
+                    f"{name} is shown to users but contains {what} ('{hit.group(0)}') "
+                    f"— move maintainer notes into a YAML comment"
+                )
+    return errors
+
+
+def load_user_text_baseline(path: Path) -> set[str]:
+    """Rule IDs whose text predates check_user_facing_text and still needs a rewrite."""
+    lines = (line.split("#", 1)[0].strip() for line in path.read_text().splitlines())
+    return {line for line in lines if line}
+
+
 def validate_rule(rule: dict, schema: dict, permissions: set[str],
                   retired_ids: frozenset[str] | set[str] = frozenset(),
                   known_rule_ids: set[str] | None = None,
@@ -960,6 +1003,10 @@ def main():
     errors = validate_rule(rule, schema, permissions, retired_ids,
                            known_rule_ids, taxonomy, in_staging,
                            severity_caps, judgment_allowlist, ioc_lookup_names)
+    # Staged rules never reach a phone; the check applies when one is promoted.
+    baseline = load_user_text_baseline(SCRIPT_DIR / "user-text-baseline.txt")
+    if isinstance(rule, dict) and not in_staging and rule.get("id") not in baseline:
+        errors += check_user_facing_text(rule)
 
     if errors:
         print(f"FAIL: {rule_path.name} — {len(errors)} error(s):", file=sys.stderr)
